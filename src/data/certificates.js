@@ -9,6 +9,7 @@ export const certificates = [
     icon: "shield",
     featured: true,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "elevance-full-stack",
@@ -20,6 +21,7 @@ export const certificates = [
     icon: "code",
     featured: true,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "shadowfox-data-science",
@@ -31,6 +33,7 @@ export const certificates = [
     icon: "database",
     featured: true,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "kodekloud-linux",
@@ -42,6 +45,7 @@ export const certificates = [
     icon: "terminal",
     featured: false,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "cisco-networking",
@@ -53,6 +57,7 @@ export const certificates = [
     icon: "network",
     featured: false,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "english-communication",
@@ -64,6 +69,7 @@ export const certificates = [
     icon: "book",
     featured: false,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "professional-eportfolio",
@@ -75,6 +81,7 @@ export const certificates = [
     icon: "graduation",
     featured: false,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "paryavaran-competition",
@@ -86,6 +93,7 @@ export const certificates = [
     icon: "award",
     featured: false,
     credentialUrl: null,
+    certificateFile: null,
   },
   {
     id: "viksit-bharat",
@@ -97,5 +105,6 @@ export const certificates = [
     icon: "graduation",
     featured: false,
     credentialUrl: null,
+    certificateFile: null,
   },
 ];

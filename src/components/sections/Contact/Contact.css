@@ -504,3 +504,150 @@
     transform: none;
   }
 }
+
+/* =========================================
+   CONTACT FORM FUNCTIONALITY
+   Validation, Loading & Feedback
+========================================= */
+
+.mk-contact-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mk-space-2);
+
+  color: var(--status-error);
+
+  font-size: var(--mk-text-xs);
+  line-height: var(--mk-leading-relaxed);
+}
+
+.mk-contact-field-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mk-contact-field input[aria-invalid="true"],
+.mk-contact-field select[aria-invalid="true"],
+.mk-contact-field textarea[aria-invalid="true"] {
+  border-color: var(--status-error);
+}
+
+.mk-contact-field input[aria-invalid="true"]:focus,
+.mk-contact-field select[aria-invalid="true"]:focus,
+.mk-contact-field textarea[aria-invalid="true"]:focus {
+  outline-color: var(--status-error);
+}
+
+/* Disabled fields */
+
+.mk-contact-field input:disabled,
+.mk-contact-field select:disabled,
+.mk-contact-field textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.mk-contact-submit:disabled {
+  opacity: 0.75;
+  cursor: wait;
+  transform: none;
+}
+
+.mk-contact-submit:disabled:hover {
+  background: var(--accent);
+  transform: none;
+}
+
+/* Loading spinner */
+
+.mk-contact-spinner {
+  flex-shrink: 0;
+  animation: mk-contact-spin 800ms linear infinite;
+}
+
+@keyframes mk-contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Submission feedback */
+
+.mk-contact-feedback:not(:empty) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mk-space-3);
+
+  padding: var(--mk-space-4);
+
+  border: 1px solid var(--border);
+  border-radius: var(--mk-radius-md);
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-relaxed);
+
+  overflow-wrap: anywhere;
+}
+
+.mk-contact-feedback > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mk-contact-feedback--success {
+  color: var(--status-success);
+  background: var(--success-bg);
+}
+
+.mk-contact-feedback--error {
+  color: var(--status-error);
+  background: var(--error-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-contact-spinner {
+    animation: none;
+  }
+}
+
+/* =========================================
+   CONTACT FORM SECURITY
+========================================= */
+
+.mk-contact-captcha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mk-space-3);
+
+  padding: var(--mk-space-4);
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--mk-radius-lg);
+
+  min-width: 0;
+}
+
+.mk-contact-captcha-label {
+  color: var(--text-primary);
+  font-size: var(--mk-text-sm);
+  font-weight: var(--mk-weight-semibold);
+}
+
+.mk-contact-captcha-widget {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mk-contact-captcha-note {
+  color: var(--text-muted);
+  font-size: var(--mk-text-xs);
+  line-height: var(--mk-leading-relaxed);
+}
+
+@media (max-width: 480px) {
+  .mk-contact-captcha {
+    padding: var(--mk-space-3);
+  }
+}

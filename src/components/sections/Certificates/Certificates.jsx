@@ -77,15 +77,17 @@ function CredentialCard({ item, index, featured = false }) {
       <div className="mk-credential-footer">
         <span className="mk-credential-type">{credentialTypes[item.type]}</span>
 
-        {item.credentialUrl && (
+        {(item.credentialUrl || item.certificateFile) && (
           <a
-            href={item.credentialUrl}
+            href={item.credentialUrl || item.certificateFile}
             target="_blank"
             rel="noopener noreferrer"
             className="mk-credential-link"
-            aria-label={`View credential: ${item.title} (opens in a new tab)`}
+            aria-label={`${
+              item.credentialUrl ? "View credential" : "View certificate"
+            }: ${item.title} (opens in a new tab)`}
           >
-            View credential
+            {item.credentialUrl ? "View credential" : "View certificate"}
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         )}
