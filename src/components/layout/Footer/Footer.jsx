@@ -1,112 +1,110 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
 
+import { FaGithub as Github, FaLinkedin as Linkedin } from "react-icons/fa";
 import "./Footer.css";
-
-const quickLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
-  { name: "Contact", href: "#contact" },
-];
 
 const currentYear = new Date().getFullYear();
 
+const navigation = [
+  { label: "Home", href: "#home" },
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Maalikkhan01",
+    icon: Github,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    label: "Email",
+    href: "mailto:abdulmaalikkhan1010@gmail.com",
+    icon: Mail,
+    external: false,
+  },
+];
+
 function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <footer className="footer">
-      <div className="container">
+    <footer className="site-footer">
+      <div className="layout-container">
         <div className="footer-main">
-          {/* Brand */}
-
           <div className="footer-brand">
-            <a href="#home" className="footer-logo">
-              MaalikKhan<span>.dev</span>
+            <a href="#home" className="footer-logo" aria-label="Maalik — Home">
+              maalik<span>.</span>
             </a>
 
-            <p>
-              Building digital experiences with creativity, clean code and
-              modern web technologies.
+            <p className="footer-description">
+              Full Stack Developer building practical web applications and
+              business software.
             </p>
 
-            <div className="footer-socials">
-              <a
-                href="https://github.com/Maalikkhan01"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <FaGithub size={18} aria-hidden="true" />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/abdul-maalik-khan/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin size={18} aria-hidden="true" />
-              </a>
+            <div className="footer-socials" aria-label="Social links">
+              {socialLinks.map(({ label, href, icon: Icon, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="footer-social-link"
+                  aria-label={label}
+                  title={label}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  <Icon size={19} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Navigation */}
+          <div className="footer-connect">
+            <p className="footer-eyebrow">Let's connect</p>
 
-          <div className="footer-navigation">
-            <h4>Quick Links</h4>
+            <h2 className="footer-heading">Have something in mind?</h2>
 
-            <ul>
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a href={link.href}>
-                    {link.name}
-                    <ArrowUpRight size={13} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Availability */}
-
-          <div className="footer-availability">
-            <h4>Let's Connect</h4>
-
-            <p>
-              Open to internship opportunities, entry-level roles and exciting
-              projects.
+            <p className="footer-description">
+              Open to opportunities and meaningful collaborations.
             </p>
 
             <a href="#contact" className="footer-contact-link">
               Get in touch
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
 
+        <div className="footer-navigation">
+          <nav aria-label="Footer navigation">
+            {navigation.map(({ label, href }) => (
+              <a key={label} href={href}>
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="footer-availability">
+            <span className="footer-status-dot" aria-hidden="true" />
+            Open to opportunities
+          </div>
+        </div>
+
         <div className="footer-bottom">
-          <p>© {currentYear} MaalikKhan.dev. All rights reserved.</p>
+          <p>© {currentYear} Abdul Maalik Khan. All rights reserved.</p>
 
-          <p className="footer-made">Made with React</p>
+          <p className="footer-credit">Designed & built by Maalik.</p>
 
-          <button
-            type="button"
-            className="back-to-top"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            title="Back to top"
-          >
-            <ArrowUp size={18} aria-hidden="true" />
-          </button>
+          <a href="#home" className="footer-back-top">
+            Back to top
+            <ArrowUp size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

@@ -1,6 +1,4 @@
-
-import Navbar from "./components/layout/Navbar/Navbar";
-import Footer from "./components/layout/Footer/Footer";
+import PageLayout from "./components/layout/PageLayout/PageLayout";
 
 import Hero from "./components/sections/Hero/Hero";
 import About from "./components/sections/About/About";
@@ -13,22 +11,16 @@ import Contact from "./components/sections/Contact/Contact";
 
 function App() {
   return (
-    <>
-      <Navbar />
-
-      <main>
-        <Hero />
-        <About />
-        <Education />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Certificates />
-        <Contact />
-      </main>
-
-      <Footer />
-    </>
+    <PageLayout>
+      <Hero />
+      <About />
+      <Education />
+      <Skills />
+      <Experience />
+      <Projects />
+      <Certificates />
+      <Contact />
+    </PageLayout>
   );
 }
 
