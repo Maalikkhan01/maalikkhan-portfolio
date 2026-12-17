@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Heart } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import "./Footer.css";
@@ -12,9 +12,9 @@ const quickLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-function Footer() {
-  const currentYear = new Date().getFullYear();
+const currentYear = new Date().getFullYear();
 
+function Footer() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -96,9 +96,7 @@ function Footer() {
         <div className="footer-bottom">
           <p>© {currentYear} MaalikKhan.dev. All rights reserved.</p>
 
-          <p className="footer-made">
-            Made with React
-          </p>
+          <p className="footer-made">Made with React</p>
 
           <button
             type="button"

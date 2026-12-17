@@ -4,7 +4,6 @@ import {
   ExternalLink,
   Layers3,
   ShoppingCart,
-  BrainCircuit,
   MessageCircle,
   Repeat2,
 } from "lucide-react";

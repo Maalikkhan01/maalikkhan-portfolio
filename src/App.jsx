@@ -1,13 +1,15 @@
-import Navbar from "./components/Navbar/Navbar";
-import Hero from "./components/Hero/Hero";
-import About from "./components/About/About";
-import Education from "./components/Education/Education";
-import Skills from "./components/Skills/Skills";
-import Experience from "./components/Experience/Experience";
-import Projects from "./components/Projects/Projects";
-import Certificates from "./components/Certificates/Certificates";
-import Contact from "./components/Contact/Contact";
-import Footer from "./components/Footer/Footer";
+
+import Navbar from "./components/layout/Navbar/Navbar";
+import Footer from "./components/layout/Footer/Footer";
+
+import Hero from "./components/sections/Hero/Hero";
+import About from "./components/sections/About/About";
+import Education from "./components/sections/Education/Education";
+import Skills from "./components/sections/Skills/Skills";
+import Experience from "./components/sections/Experience/Experience";
+import Projects from "./components/sections/Projects/Projects";
+import Certificates from "./components/sections/Certificates/Certificates";
+import Contact from "./components/sections/Contact/Contact";
 
 function App() {
   return (
@@ -24,6 +26,7 @@ function App() {
         <Certificates />
         <Contact />
       </main>
+
       <Footer />
     </>
   );
