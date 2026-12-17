@@ -52,3 +52,13 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
+
+/* Route and anchor scroll positioning */
+
+.site-main [id] {
+  scroll-margin-top: calc(var(--mk-navbar-height) + var(--mk-space-6));
+}
+
+.site-main:focus {
+  outline: none;
+}

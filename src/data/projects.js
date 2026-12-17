@@ -1,6 +1,13 @@
+import ameCaseStudy from "./caseStudies/ame";
+import twillerCaseStudy from "./caseStudies/twiller";
+import skillxchangeCaseStudy from "./caseStudies/skillxchange";
+
 export const projects = [
   {
     id: "ame",
+
+    ...ameCaseStudy,
+
     slug: "ame-billing-erp",
     number: "01",
     name: "AME Billing ERP",
@@ -27,7 +34,20 @@ export const projects = [
       "Payment & return management",
     ],
 
-    technologies: ["React", "Node.js", "Express.js", "MongoDB"],
+    technologies: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "Axios",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "bcryptjs",
+      "Helmet",
+    ],
 
     github: "https://github.com/Maalikkhan01/ame-billing-erp",
 
@@ -37,31 +57,57 @@ export const projects = [
 
   {
     id: "twiller",
+
+    ...twillerCaseStudy,
+
     slug: "twiller",
     number: "02",
     name: "Twiller",
     category: "Social Platform",
-    type: "Web Application",
+    type: "Full Stack Application",
     featured: false,
 
     tagline: "Exploring real-time social experiences.",
 
     description:
-      "A Twitter-inspired social media application exploring modern web development, authentication, backend integration, and real-time communication.",
+      "A full-stack social networking application combining content publishing, social engagement, authenticated real-time communication, multilingual interfaces, and subscription management.",
 
     problem:
-      "Building interactive social applications requires coordination between user interfaces, authentication, and real-time communication.",
+      "Building an interactive social networking application requires coordination between user authentication, content management, social relationships, real-time communication, and account security.",
 
     solution:
-      "A social media application designed to explore these requirements using modern web technologies.",
+      "A modular social networking application combining a Next.js frontend, versioned Express APIs, Firebase authentication, MongoDB data models, and Socket.IO communication.",
 
     features: [
-      "Social media interface",
-      "Firebase Admin integration",
-      "Real-time notifications",
+      "Social feed & content publishing",
+      "Likes, reposts & bookmarks",
+      "Threaded replies & polls",
+      "Real-time keyword notifications",
+      "Direct messaging architecture",
+      "User profiles & privacy controls",
+      "Image upload integration",
+      "Multilingual configuration",
+      "Subscription payment integration",
+      "Account recovery & security checkpoints",
     ],
 
-    technologies: ["Next.js", "Firebase", "Socket.io"],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Firebase",
+      "Firebase Admin",
+      "Socket.IO",
+      "Axios",
+      "Razorpay",
+      "Multer",
+      "ImgBB",
+      "Resend",
+    ],
 
     github: "https://github.com/Maalikkhan01/Twiller",
 
@@ -71,32 +117,54 @@ export const projects = [
 
   {
     id: "skillxchange",
+
+    ...skillxchangeCaseStudy,
+
     slug: "skillxchange",
     number: "03",
     name: "SkillXchange",
     category: "Community Platform",
-    type: "Web Application",
+    type: "Full Stack Application",
     featured: false,
 
     tagline: "Connecting people through shared skills.",
 
     description:
-      "A Django-based skill exchange platform concept designed to help people discover complementary skills, connect with others, and exchange knowledge.",
+      "A peer-to-peer learning platform combining reciprocal skill matching, user profiles, match request management, real-time messaging, and browser-based collaboration prototypes.",
 
     problem:
-      "People who want to learn new skills may struggle to find others willing to exchange their knowledge and abilities.",
+      "Individuals who want to learn new skills often struggle to discover suitable learning partners, identify reciprocal teaching opportunities, and coordinate collaborative learning sessions.",
 
     solution:
-      "A community-oriented platform concept for discovering skills, managing profiles, and connecting potential learning partners.",
+      "A modular Django application that connects users through complementary skills, structured match requests, persistent messaging, and WebRTC-based collaboration prototypes.",
 
     features: [
-      "User profiles",
-      "Skill management",
-      "Skill matching",
-      "Community interaction",
+      "User authentication & profiles",
+      "Offered & required skill management",
+      "Reciprocal skill matching",
+      "Match request management",
+      "User & skill discovery",
+      "Database-backed notifications",
+      "WebSocket messaging",
+      "Persistent chat history",
+      "WebRTC video calling prototype",
+      "Screen sharing prototype",
     ],
 
-    technologies: ["Python", "Django", "SQLite"],
+    technologies: [
+      "Python",
+      "Django",
+      "Django Channels",
+      "Django ORM",
+      "Django Templates",
+      "SQLite",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WebSocket",
+      "WebRTC",
+      "ASGI",
+    ],
 
     github:
       "https://github.com/Maalikkhan01/SkillXchange-Local-Telent-Barter-Hub-",

@@ -1,26 +1,36 @@
-import PageLayout from "./components/layout/PageLayout/PageLayout";
+import { Routes, Route } from "react-router-dom";
 
-import Hero from "./components/sections/Hero/Hero";
-import Projects from "./components/sections/Projects/Projects";
-import Skills from "./components/sections/Skills/Skills";
-import About from "./components/sections/About/About";
-import Experience from "./components/sections/Experience/Experience";
-import Education from "./components/sections/Education/Education";
-import Certificates from "./components/sections/Certificates/Certificates";
-import Contact from "./components/sections/Contact/Contact";
+import PageLayout from "./components/layout/PageLayout/PageLayout";
+import ScrollManager from "./components/layout/ScrollManager/ScrollManager";
+import PageTransition from "./components/layout/PageTransition/PageTransition";
+
+import HomePage from "./pages/Home/HomePage";
+import ProjectsPage from "./pages/Projects/ProjectsPage";
+import ProjectDetailsPage from "./pages/ProjectDetails/ProjectDetailsPage";
+import AboutPage from "./pages/About/AboutPage";
+import NotFoundPage from "./pages/NotFound/NotFoundPage";
 
 function App() {
   return (
-    <PageLayout>
-      <Hero />
-      <Projects />
-      <Skills />
-      <About />
-      <Experience />
-      <Education />
-      <Certificates />
-      <Contact />
-    </PageLayout>
+    <>
+      <ScrollManager />
+
+      <PageLayout>
+        <PageTransition>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+
+            <Route path="/projects" element={<ProjectsPage />} />
+
+            <Route path="/projects/:slug" element={<ProjectDetailsPage />} />
+
+            <Route path="/about" element={<AboutPage />} />
+
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </PageTransition>
+      </PageLayout>
+    </>
   );
 }
 

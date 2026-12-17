@@ -1,0 +1,47 @@
+/* =========================================
+   PAGE TRANSITIONS
+   Maalik Portfolio V2
+========================================= */
+
+.mk-page-transition {
+  width: 100%;
+  min-width: 0;
+
+  animation: mk-page-enter 350ms var(--mk-ease-out) both;
+}
+
+/* =========================================
+   PAGE ENTRY ANIMATION
+========================================= */
+
+@keyframes mk-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-page-transition {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .mk-page-transition {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

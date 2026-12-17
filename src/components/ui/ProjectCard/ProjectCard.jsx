@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   Check,
@@ -120,6 +121,14 @@ function ProjectCard({ project }) {
         </div>
 
         <div className="mk-project-actions">
+          <Link
+            to={`/projects/${project.slug}`}
+            className="mk-project-case-study"
+            aria-label={`Read ${project.name} case study`}
+          >
+            View case study
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
           {project.github && (
             <Button
               href={project.github}

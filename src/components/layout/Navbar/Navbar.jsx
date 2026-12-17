@@ -1,72 +1,49 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 import ThemeToggle from "../../ui/ThemeToggle/ThemeToggle";
+
 import "./Navbar.css";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Work", href: "#projects" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", to: "/" },
+  { name: "Work", to: "/projects" },
+  { name: "About", to: "/about" },
+  { name: "Contact", to: "/#contact" },
 ];
 
 const resumeUrl = "/resume/Abdul_Maalik_Khan.pdf";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+
+  const { pathname, hash } = useLocation();
 
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
 
-  const frameRef = useRef(0);
-
   const closeMenu = () => setMenuOpen(false);
 
-  // Active section tracking
-  useEffect(() => {
-    const sections = navLinks
-      .map(({ href }) => document.getElementById(href.slice(1)))
-      .filter(Boolean);
+  const isLinkActive = (to) => {
+    if (to === "/") {
+      return pathname === "/" && hash !== "#contact";
+    }
 
-    const updateActiveSection = () => {
-      const offset = (headerRef.current?.offsetHeight ?? 80) + 40;
+    if (to === "/projects") {
+      return pathname === "/projects" || pathname.startsWith("/projects/");
+    }
 
-      let current = "";
+    if (to === "/about") {
+      return pathname === "/about";
+    }
 
-      for (const section of sections) {
-        const rect = section.getBoundingClientRect();
+    if (to === "/#contact") {
+      return pathname === "/" && hash === "#contact";
+    }
 
-        if (rect.top <= offset && rect.bottom > offset) {
-          current = section.id;
-          break;
-        }
-      }
-
-      setActiveSection(current);
-    };
-
-    const handleScroll = () => {
-      cancelAnimationFrame(frameRef.current);
-
-      frameRef.current = requestAnimationFrame(updateActiveSection);
-    };
-
-    updateActiveSection();
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    window.addEventListener("resize", handleScroll);
-
-    return () => {
-      cancelAnimationFrame(frameRef.current);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, []);
+    return false;
+  };
 
   // Mobile navigation interactions
   useEffect(() => {
@@ -94,6 +71,7 @@ function Navbar() {
     };
 
     document.addEventListener("keydown", handleKeyDown);
+
     document.addEventListener("pointerdown", handleOutsideClick);
 
     desktopQuery.addEventListener("change", handleBreakpointChange);
@@ -113,14 +91,14 @@ function Navbar() {
         className="nav-container layout-container"
         aria-label="Main navigation"
       >
-        <a
-          href="#home"
+        <Link
+          to="/"
           className="nav-logo"
           aria-label="Maalik - Home"
           onClick={closeMenu}
         >
           maalik<span>.</span>
-        </a>
+        </Link>
 
         <div className="nav-actions">
           <ThemeToggle />
@@ -153,18 +131,24 @@ function Navbar() {
 
         <ul id="nav-menu" className={`nav-links ${menuOpen ? "active" : ""}`}>
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href.slice(1);
+            const isActive = isLinkActive(link.to);
 
             return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
+              <li key={link.to}>
+                <Link
+                  to={link.to}
                   className={`nav-link ${isActive ? "is-active" : ""}`}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={
+                    isActive
+                      ? link.to.includes("#")
+                        ? "location"
+                        : "page"
+                      : undefined
+                  }
                   onClick={closeMenu}
                 >
                   {link.name}
-                </a>
+                </Link>
               </li>
             );
           })}
