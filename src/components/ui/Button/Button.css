@@ -1,0 +1,184 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   REUSABLE BUTTON
+========================================= */
+
+.mk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mk-space-2);
+
+  position: relative;
+  min-width: 0;
+
+  font-family: var(--mk-font-body);
+  font-weight: var(--mk-weight-semibold);
+  line-height: var(--mk-leading-normal);
+  text-align: center;
+  text-decoration: none;
+
+  border: 1px solid transparent;
+  border-radius: var(--mk-radius-md);
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color var(--mk-duration-fast) var(--mk-ease-standard),
+    color var(--mk-duration-fast) var(--mk-ease-standard),
+    border-color var(--mk-duration-fast) var(--mk-ease-standard),
+    transform var(--mk-duration-fast) var(--mk-ease-standard);
+}
+
+/* Variants */
+
+.mk-button--primary {
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.mk-button--secondary {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.mk-button--outline {
+  color: var(--text-primary);
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+.mk-button--ghost {
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Sizes */
+
+.mk-button--sm {
+  min-height: 44px;
+  padding: var(--mk-space-2) var(--mk-space-3);
+  font-size: var(--mk-text-sm);
+}
+
+.mk-button--md {
+  min-height: 44px;
+  padding: var(--mk-space-3) var(--mk-space-5);
+  font-size: var(--mk-text-sm);
+}
+
+.mk-button--lg {
+  min-height: 52px;
+  padding: var(--mk-space-4) var(--mk-space-6);
+  font-size: var(--mk-text-base);
+}
+
+.mk-button--full {
+  width: 100%;
+}
+
+/* Hover states */
+
+@media (hover: hover) {
+  .mk-button--primary:not(:disabled):not([aria-disabled="true"]):hover {
+    color: var(--accent-text);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .mk-button--secondary:not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+  }
+
+  .mk-button--outline:not(:disabled):not([aria-disabled="true"]):hover {
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border-color: var(--accent);
+  }
+
+  .mk-button--ghost:not(:disabled):not([aria-disabled="true"]):hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+  }
+}
+
+/* Interaction states */
+
+.mk-button:not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(1px);
+}
+
+.mk-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.mk-button:disabled,
+.mk-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mk-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Icons */
+
+.mk-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mk-button__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mk-button__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Loading spinner */
+
+.mk-button__spinner {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+
+  animation: mk-button-spin 700ms linear infinite;
+}
+
+@keyframes mk-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-button {
+    transition: none;
+  }
+
+  .mk-button:not(:disabled):not([aria-disabled="true"]):active {
+    transform: none;
+  }
+
+  .mk-button__spinner {
+    animation: none;
+  }
+}

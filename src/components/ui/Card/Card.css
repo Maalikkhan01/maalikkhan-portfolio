@@ -1,0 +1,129 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   REUSABLE CARD
+========================================= */
+
+.mk-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--mk-radius-xl);
+
+  transition:
+    background-color var(--mk-duration-normal) var(--mk-ease-standard),
+    border-color var(--mk-duration-normal) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-normal) var(--mk-ease-standard),
+    transform var(--mk-duration-normal) var(--mk-ease-standard);
+}
+
+/* Variants */
+
+.mk-card--default {
+  background: var(--bg-card);
+}
+
+.mk-card--outline {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.mk-card--elevated {
+  background: var(--bg-elevated);
+  box-shadow: var(--surface-shadow);
+}
+
+.mk-card--accent {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+}
+
+/* Padding */
+
+.mk-card--padding-none {
+  padding: 0;
+}
+
+.mk-card--padding-sm {
+  padding: var(--mk-space-4);
+}
+
+.mk-card--padding-md {
+  padding: var(--mk-space-6);
+}
+
+.mk-card--padding-lg {
+  padding: var(--mk-space-8);
+}
+
+/* Card sections */
+
+.mk-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mk-space-2);
+  min-width: 0;
+}
+
+.mk-card__body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mk-card__header + .mk-card__body {
+  margin-top: var(--mk-space-4);
+}
+
+.mk-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-space-3);
+
+  margin-top: var(--mk-space-5);
+  padding-top: var(--mk-space-4);
+
+  border-top: 1px solid var(--border);
+}
+
+/* Hover interaction */
+
+@media (hover: hover) {
+  .mk-card--hoverable:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    box-shadow: var(--surface-shadow-hover);
+  }
+}
+
+.mk-card:focus-within {
+  border-color: var(--accent-border);
+}
+
+/* Responsive padding */
+
+@media (max-width: 640px) {
+  .mk-card--padding-md {
+    padding: var(--mk-space-5);
+  }
+
+  .mk-card--padding-lg {
+    padding: var(--mk-space-6);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-card {
+    transition: none;
+  }
+
+  .mk-card--hoverable:hover {
+    transform: none;
+  }
+}

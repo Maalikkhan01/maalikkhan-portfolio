@@ -1,0 +1,103 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   REUSABLE BADGE
+========================================= */
+
+.mk-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mk-space-1);
+
+  width: fit-content;
+  max-width: 100%;
+
+  font-family: var(--mk-font-body);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-leading-normal);
+
+  border: 1px solid transparent;
+  border-radius: var(--mk-radius-full);
+}
+
+/* Sizes */
+
+.mk-badge--sm {
+  padding: 3px var(--mk-space-2);
+  font-size: var(--mk-text-xs);
+}
+
+.mk-badge--md {
+  padding: var(--mk-space-1) var(--mk-space-3);
+  font-size: var(--mk-text-sm);
+}
+
+/* Variants */
+
+.mk-badge--default {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.mk-badge--accent {
+  color: var(--accent);
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+}
+
+.mk-badge--success {
+  color: var(--status-success);
+  background: var(--success-bg);
+}
+
+.mk-badge--warning {
+  color: var(--status-warning);
+  background: var(--warning-bg);
+}
+
+.mk-badge--error {
+  color: var(--status-error);
+  background: var(--error-bg);
+}
+
+.mk-badge--info {
+  color: var(--status-info);
+  background: var(--info-bg);
+}
+
+.mk-badge--outline {
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+/* Dot */
+
+.mk-badge__dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* Icon */
+
+.mk-badge__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mk-badge__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mk-badge__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
