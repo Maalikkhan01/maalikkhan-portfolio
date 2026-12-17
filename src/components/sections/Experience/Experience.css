@@ -1,148 +1,615 @@
-.experience-section {
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   PROFESSIONAL EXPERIENCE
+========================================= */
+
+.experience-v2 {
   position: relative;
-  overflow: hidden;
+
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+
+  border-top: 1px solid var(--border);
 }
 
-.experience-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.experience-v2-heading {
+  margin-bottom: var(--mk-space-12);
 }
 
-.experience-card {
-  padding: 30px;
-  background: linear-gradient(
-    145deg,
-    rgba(28, 27, 38, 0.95),
-    rgba(16, 16, 22, 0.95)
-  );
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.experience-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(139, 92, 246, 0.45);
-}
-
-.experience-card-header {
+.experience-v2-eyebrow {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+
+  gap: var(--mk-space-2);
+  margin-bottom: var(--mk-space-5);
+
+  color: var(--accent);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+  font-weight: var(--mk-weight-medium);
+
+  letter-spacing: var(--mk-tracking-wide);
 }
 
-.experience-icon {
-  width: 48px;
-  height: 48px;
+.experience-v2-eyebrow > span {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--accent);
+  border-radius: var(--mk-radius-full);
+}
+
+.experience-v2-title {
+  max-width: 24ch;
+
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-weight: var(--mk-weight-bold);
+
+  line-height: var(--mk-leading-tight);
+  letter-spacing: -0.045em;
+}
+
+.experience-v2-title > span {
+  color: var(--accent);
+}
+
+.experience-v2-intro {
+  max-width: 65ch;
+
+  margin-top: var(--mk-space-5);
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-base);
+  line-height: var(--mk-leading-relaxed);
+}
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.experience-v2-timeline {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--mk-space-8);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.experience-v2-timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 12px;
+  bottom: 12px;
+  left: 8px;
+
+  width: 1px;
+
+  background: var(--border);
+}
+
+.experience-v2-item {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    17px
+    minmax(160px, 0.75fr)
+    minmax(0, 2.25fr);
+
+  align-items: start;
+
+  gap: var(--mk-space-8);
+
+  min-width: 0;
+}
+
+/* =========================================
+   TIMELINE MARKER
+========================================= */
+
+.experience-v2-marker {
+  position: relative;
+
   display: grid;
   place-items: center;
-  color: #a78bfa;
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: 13px;
+
+  width: 17px;
+  height: 17px;
+
+  margin-top: var(--mk-space-8);
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--accent);
+  border-radius: var(--mk-radius-full);
 }
 
-.experience-duration {
-  padding: 7px 12px;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.1);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: 30px;
-  font-size: 12px;
+.experience-v2-marker > span {
+  width: 7px;
+  height: 7px;
+
+  background: var(--accent);
+
+  border-radius: var(--mk-radius-full);
 }
 
-.experience-meta span {
+/* =========================================
+   EXPERIENCE PERIOD
+========================================= */
+
+.experience-v2-period {
+  min-width: 0;
+
+  padding-top: var(--mk-space-8);
+}
+
+.experience-v2-number {
+  color: var(--accent);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+  font-weight: var(--mk-weight-medium);
+
+  letter-spacing: var(--mk-tracking-wide);
+}
+
+.experience-v2-date {
+  margin-top: var(--mk-space-4);
+
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: var(--mk-text-lg);
+  font-weight: var(--mk-weight-semibold);
+
+  line-height: var(--mk-leading-snug);
+}
+
+.experience-v2-period-duration {
+  margin-top: var(--mk-space-2);
+
+  color: var(--text-muted);
+
+  font-size: var(--mk-text-sm);
+}
+
+/* =========================================
+   EXPERIENCE CARD
+========================================= */
+
+.experience-v2 .experience-v2-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+  border-radius: var(--mk-radius-2xl);
+
+  transition:
+    border-color var(--mk-duration-normal),
+    background-color var(--mk-duration-normal);
+}
+
+@media (hover: hover) {
+  .experience-v2 .experience-v2-card:hover {
+    border-color: var(--accent-border);
+  }
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.experience-v2-card-top {
   display: flex;
   align-items: center;
-  gap: 7px;
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.experience-description {
-  margin-top: 20px;
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.experience-skills span {
-  padding: 7px 11px;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(139, 92, 246, 0.16);
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-.experience-card h3 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 20px;
-  line-height: 1.5;
-}
-
-.experience-card h4 {
-  margin-top: 8px;
-  color: #c4b5fd;
-  font-size: 15px;
-}
-
-.experience-meta {
-  display: flex;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 20px;
+
+  gap: var(--mk-space-3);
+
+  margin-bottom: var(--mk-space-6);
 }
 
-.experience-meta span {
+.experience-v2-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  color: var(--accent);
+  background: var(--accent-subtle);
+
+  border: 1px solid var(--accent-border);
+  border-radius: var(--mk-radius-lg);
+}
+
+.experience-v2-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--mk-space-2);
+
+  padding: var(--mk-space-1) var(--mk-space-3);
+
+  color: var(--status-success);
+  background: var(--success-bg);
+
+  font-size: var(--mk-text-xs);
+  font-weight: var(--mk-weight-medium);
+
+  border-radius: var(--mk-radius-full);
+}
+
+.experience-v2-status svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   COMPANY AND ROLE
+========================================= */
+
+.experience-v2-company {
+  margin: 0;
+
+  color: var(--accent);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-sm);
+  font-weight: var(--mk-weight-medium);
+}
+
+.experience-v2-role {
+  margin-top: var(--mk-space-3);
+
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--mk-weight-semibold);
+
+  line-height: var(--mk-leading-snug);
+  letter-spacing: var(--mk-tracking-tight);
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EXPERIENCE METADATA
+========================================= */
+
+.experience-v2-meta {
   display: flex;
   align-items: center;
-  gap: 7px;
-  color: var(--text-secondary);
-  font-size: 11px;
-}
-
-.experience-description {
-  margin-top: 20px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.experience-skills {
-  display: flex;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 22px;
+
+  gap: var(--mk-space-3) var(--mk-space-5);
+
+  margin-top: var(--mk-space-5);
 }
 
-.experience-skills span {
-  padding: 7px 11px;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(139, 92, 246, 0.16);
-  border-radius: 7px;
-  font-size: 11px;
+.experience-v2-meta > span {
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--mk-space-2);
+
+  color: var(--text-muted);
+
+  font-size: var(--mk-text-sm);
 }
 
-@media (max-width: 700px) {
-  .experience-grid {
-    grid-template-columns: 1fr;
+.experience-v2-meta svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.experience-v2-description {
+  max-width: 70ch;
+
+  margin-top: var(--mk-space-6);
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-base);
+  line-height: var(--mk-leading-relaxed);
+}
+
+/* =========================================
+   LEARNING AREAS
+========================================= */
+
+.experience-v2-learning {
+  margin-top: var(--mk-space-6);
+  padding-top: var(--mk-space-6);
+
+  border-top: 1px solid var(--border);
+}
+
+.experience-v2-label {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+  font-weight: var(--mk-weight-medium);
+
+  letter-spacing: var(--mk-tracking-wide);
+}
+
+.experience-v2-learning ul {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--mk-space-3);
+
+  margin: var(--mk-space-4) 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.experience-v2-learning li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: var(--mk-space-3);
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-relaxed);
+}
+
+.experience-v2-learning li svg {
+  flex-shrink: 0;
+
+  margin-top: 3px;
+
+  color: var(--accent);
+}
+
+/* =========================================
+   SKILLS AND TECHNOLOGIES
+========================================= */
+
+.experience-v2-skills {
+  margin-top: var(--mk-space-6);
+}
+
+.experience-v2-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--mk-space-2);
+
+  margin: var(--mk-space-4) 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.experience-v2-tags > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* =========================================
+   SECTION FOOTER
+========================================= */
+
+.experience-v2-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--mk-space-4);
+
+  margin-top: var(--mk-space-12);
+  padding-top: var(--mk-space-6);
+
+  border-top: 1px solid var(--border);
+}
+
+.experience-v2-footer > p {
+  color: var(--text-muted);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+
+  line-height: var(--mk-leading-relaxed);
+}
+
+.experience-v2-resume {
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--mk-space-2);
+
+  min-height: 44px;
+
+  color: var(--accent);
+
+  font-size: var(--mk-text-sm);
+  font-weight: var(--mk-weight-semibold);
+
+  text-decoration: none;
+
+  transition: color var(--mk-duration-fast);
+}
+
+.experience-v2-resume:hover {
+  color: var(--accent-hover);
+}
+
+.experience-v2-resume:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+
+  border-radius: var(--mk-radius-sm);
+}
+
+.experience-v2-resume svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .experience-v2-item {
+    grid-template-columns:
+      17px
+      minmax(130px, 0.75fr)
+      minmax(0, 2.25fr);
+
+    gap: var(--mk-space-5);
   }
 
-  .experience-card {
-    padding: 25px 20px;
+  .experience-v2-date {
+    font-size: var(--mk-text-base);
   }
-  
-  .experience-description {
-    font-size: 14px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .experience-v2-heading {
+    margin-bottom: var(--mk-space-8);
   }
 
-  .experience-meta span {
-    font-size: 12px;
+  .experience-v2-title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+  }
+
+  .experience-v2-timeline {
+    gap: var(--mk-space-8);
+  }
+
+  .experience-v2-item {
+    grid-template-columns:
+      17px
+      minmax(0, 1fr);
+
+    column-gap: var(--mk-space-4);
+    row-gap: var(--mk-space-4);
+  }
+
+  .experience-v2-marker {
+    grid-column: 1;
+    grid-row: 1;
+
+    margin-top: 4px;
+  }
+
+  .experience-v2-period {
+    grid-column: 2;
+
+    padding-top: 0;
+  }
+
+  .experience-v2-date {
+    margin-top: var(--mk-space-2);
+  }
+
+  .experience-v2-period-duration {
+    margin-top: var(--mk-space-1);
+  }
+
+  .experience-v2 .experience-v2-card {
+    grid-column: 2;
+
+    padding: var(--mk-space-5);
+
+    border-radius: var(--mk-radius-xl);
+  }
+
+  .experience-v2-footer {
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-top: var(--mk-space-8);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 479px) {
+  .experience-v2-item {
+    column-gap: var(--mk-space-3);
+  }
+
+  .experience-v2 .experience-v2-card {
+    padding: var(--mk-space-4);
+  }
+
+  .experience-v2-role {
+    font-size: var(--mk-text-xl);
+  }
+
+  .experience-v2-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .experience-v2-description {
+    font-size: var(--mk-text-sm);
+  }
+
+  .experience-v2-meta {
+    gap: var(--mk-space-3);
+  }
+
+  .experience-v2-meta > span {
+    font-size: var(--mk-text-xs);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-v2 .experience-v2-card,
+  .experience-v2-resume {
+    transition: none;
   }
 }

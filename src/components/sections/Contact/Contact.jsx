@@ -1,229 +1,336 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, Send, MessageCircle } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+
+import {
+  Mail,
+  MapPin,
+  ArrowUpRight,
+  Send,
+  MessageCircle,
+  Info,
+} from "lucide-react";
 
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+
+import {
+  contactInfo,
+  socialLinks,
+  contactSubjects,
+} from "../../../data/contact";
+
 import "./Contact.css";
 
-// Replace this with your actual email later.
-const CONTACT_EMAIL = "abdulmaalikkhan1010@gmail.com";
+const socialIcons = {
+  github: FaGithub,
+  linkedin: FaLinkedin,
+};
+
+const initialForm = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+};
 
 function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(initialForm);
+  const [feedback, setFeedback] = useState("");
+  const reduceMotion = useReducedMotion();
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const reveal = {
+    initial: reduceMotion ? false : { opacity: 0, y: 20 },
+
+    whileInView: {
+      opacity: 1,
+      y: 0,
+    },
+
+    viewport: {
+      once: true,
+      amount: 0.1,
+    },
+
+    transition: {
+      duration: reduceMotion ? 0 : 0.5,
+    },
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  function handleChange(event) {
+    const { name, value } = event.target;
 
-    const subject = encodeURIComponent(formData.subject);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    setFeedback("");
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !subject || !message) {
+      setFeedback("Please complete all required fields.");
+      return;
+    }
+
+    const emailSubject = encodeURIComponent(subject);
+
+    const emailBody = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`,
     );
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-  };
+    const mailto =
+      `mailto:${contactInfo.email}` +
+      `?subject=${emailSubject}&body=${emailBody}`;
 
-  const contactLinks = [
-    {
-      icon: Mail,
-      title: "Email",
-      value: "abdulmaalikkhan1010@gmail.com",
-      link: `mailto:${CONTACT_EMAIL}`,
-    },
-    {
-      icon: MapPin,
-      title: "Location",
-      value: "Madhya Pradesh, India",
-      link: null,
-    },
-  ];
+    setFeedback(
+      "Your email draft is ready. Complete and send it using your email application.",
+    );
+
+    window.location.href = mailto;
+  }
 
   return (
-    <section className="contact-section section-padding" id="contact">
-      <div className="container">
-        <motion.div
-          className="section-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="section-eyebrow">GET IN TOUCH</span>
+    <section
+      id="contact"
+      className="mk-contact layout-section"
+      aria-labelledby="contact-heading"
+    >
+      <div className="layout-container">
+        <motion.header className="mk-contact-header" {...reveal}>
+          <p className="mk-contact-eyebrow">
+            <span aria-hidden="true" />
+            07 / GET IN TOUCH
+          </p>
 
-          <h2>
-            Let's Work <span className="gradient-text">Together.</span>
+          <h2 id="contact-heading">
+            Let's build something <span>meaningful.</span>
           </h2>
 
-          <p>
-            Have an opportunity or an interesting project? I'd love to hear from
-            you.
+          <p className="mk-contact-description">
+            Have an opportunity, an interesting project, or an idea worth
+            exploring? I'd love to hear from you.
           </p>
-        </motion.div>
+        </motion.header>
 
-        <div className="contact-grid">
-          {/* Contact Information */}
-
-          <motion.div
-            className="contact-info"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="contact-intro">
-              <div className="contact-icon">
-                <MessageCircle size={25} />
+        <div className="mk-contact-grid">
+          <motion.div className="mk-contact-information" {...reveal}>
+            <div className="mk-contact-intro">
+              <div className="mk-contact-icon">
+                <MessageCircle size={24} aria-hidden="true" />
               </div>
 
-              <h3>Let's start a conversation.</h3>
+              <p className="mk-contact-label">START A CONVERSATION</p>
 
-              <p>
-                I'm currently open to internships, entry-level opportunities and
-                collaborative development projects.
-              </p>
+              <h3>Good work starts with a conversation.</h3>
+
+              <p>{contactInfo.description}</p>
             </div>
 
-            <div className="contact-details">
-              {contactLinks.map((item) => {
-                const Icon = item.icon;
+            <div className="mk-contact-availability">
+              <span className="mk-contact-status-dot" aria-hidden="true" />
 
-                return (
-                  <div className="contact-detail" key={item.title}>
-                    <div className="contact-detail-icon">
-                      <Icon size={19} />
-                    </div>
-
-                    <div>
-                      <span>{item.title}</span>
-
-                      {item.link ? (
-                        <a href={item.link}>{item.value}</a>
-                      ) : (
-                        <p>{item.value}</p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="contact-socials">
-              <span>CONNECT WITH ME</span>
-
-              <div className="social-links">
-                <a
-                  href="https://github.com/Maalikkhan01"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                >
-                  <FaGithub size={19} />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/abdul-maalik-khan/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <FaLinkedin size={19} />
-                </a>
-              </div>
-            </div>
-
-            <div className="availability-card">
-              <span className="availability-dot"></span>
               <div>
-                <strong>Available for opportunities</strong>
-                <p>Open to internships and entry-level roles.</p>
+                <strong>{contactInfo.availability}</strong>
+
+                <p>Internships, entry-level roles and collaborations.</p>
+              </div>
+            </div>
+
+            <div className="mk-contact-details">
+              <div className="mk-contact-detail">
+                <div className="mk-contact-detail-icon">
+                  <Mail size={20} aria-hidden="true" />
+                </div>
+
+                <div>
+                  <p className="mk-contact-label">EMAIL</p>
+
+                  <a href={`mailto:${contactInfo.email}`}>
+                    {contactInfo.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="mk-contact-detail">
+                <div className="mk-contact-detail-icon">
+                  <MapPin size={20} aria-hidden="true" />
+                </div>
+
+                <div>
+                  <p className="mk-contact-label">BASED IN</p>
+                  <p>{contactInfo.location}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mk-contact-socials">
+              <p className="mk-contact-label">FIND ME ONLINE</p>
+
+              <div className="mk-contact-social-list">
+                {socialLinks.map((social) => {
+                  const Icon = socialIcons[social.id];
+
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mk-contact-social"
+                      aria-label={`${social.label} (opens in a new tab)`}
+                    >
+                      <Icon size={19} aria-hidden="true" />
+
+                      <span>{social.label}</span>
+
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
 
-          {/* Contact Form */}
+          <motion.div className="mk-contact-form-card" {...reveal}>
+            <div className="mk-contact-form-header">
+              <p className="mk-contact-label">DIRECT MESSAGE</p>
 
-          <motion.div
-            className="contact-form-card"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <h3>Send me a message</h3>
+              <h3>Tell me about your idea.</h3>
 
-            <p className="form-description">
-              Fill out the form and let's connect.
-            </p>
+              <p>Complete the fields below to prepare an email.</p>
+            </div>
 
-            <form onSubmit={handleSubmit}>
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="name">Your Name</label>
+            <form
+              className="mk-contact-form"
+              onSubmit={handleSubmit}
+              aria-describedby="contact-form-note"
+            >
+              <div className="mk-contact-form-row">
+                <div className="mk-contact-field">
+                  <label htmlFor="contact-name">
+                    Your name <span>*</span>
+                  </label>
+
                   <input
-                    id="name"
-                    type="text"
+                    id="contact-name"
                     name="name"
-                    placeholder="Enter your name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="John Doe"
                     value={formData.name}
                     onChange={handleChange}
+                    maxLength={100}
                     required
                   />
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="email">Your Email</label>
+                <div className="mk-contact-field">
+                  <label htmlFor="contact-email">
+                    Email address <span>*</span>
+                  </label>
+
                   <input
-                    id="email"
-                    type="email"
+                    id="contact-email"
                     name="email"
-                    placeholder="Enter your email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="john@example.com"
                     value={formData.email}
                     onChange={handleChange}
+                    maxLength={254}
                     required
                   />
                 </div>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="subject">Subject</label>
-                <input
-                  id="subject"
-                  type="text"
+              <div className="mk-contact-field">
+                <label htmlFor="contact-subject">
+                  What's this about? <span>*</span>
+                </label>
+
+                <select
+                  id="contact-subject"
                   name="subject"
-                  placeholder="What is this about?"
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                />
+                >
+                  <option value="" disabled>
+                    Select a subject
+                  </option>
+
+                  {contactSubjects.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {subject}
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="message">Your Message</label>
+              <div className="mk-contact-field">
+                <label htmlFor="contact-message">
+                  Your message <span>*</span>
+                </label>
+
                 <textarea
-                  id="message"
+                  id="contact-message"
                   name="message"
-                  rows="5"
-                  placeholder="Write your message..."
+                  rows={6}
+                  placeholder="Tell me a little about your opportunity or project..."
                   value={formData.message}
                   onChange={handleChange}
+                  maxLength={1000}
+                  aria-describedby="contact-message-count"
                   required
                 />
+
+                <p
+                  id="contact-message-count"
+                  className="mk-contact-character-count"
+                >
+                  {formData.message.length} / 1000
+                </p>
               </div>
 
-              <button type="submit" className="contact-submit">
-                Send Message
-                <Send size={17} aria-hidden="true" />
+              <button type="submit" className="mk-contact-submit">
+                Open email draft
+                <Send size={18} aria-hidden="true" />
               </button>
+
+              <div id="contact-form-note" className="mk-contact-form-note">
+                <Info size={16} aria-hidden="true" />
+
+                <p>
+                  This form opens your email application. No message is sent
+                  automatically.
+                </p>
+              </div>
+
+              <p
+                className="mk-contact-feedback"
+                role="status"
+                aria-live="polite"
+              >
+                {feedback}
+              </p>
             </form>
           </motion.div>
+        </div>
+
+        <div className="mk-contact-bottom">
+          <p>Open to ideas. Ready to collaborate.</p>
+
+          <a href="#projects">
+            Explore my work
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

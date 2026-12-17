@@ -1,141 +1,147 @@
-
-import { motion } from 'framer-motion';
 import {
   Code2,
   Server,
   Database,
-  Wrench,
   Terminal,
-} from 'lucide-react';
-import './Skills.css';
+  BookOpen,
+  ArrowUpRight,
+} from "lucide-react";
 
-const skillGroups = [
-  {
-    title: 'Frontend Development',
-    subtitle: 'Building user interfaces',
-    icon: Code2,
-    skills: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'React.js',
-      'Responsive Design',
-      'DOM Manipulation',
-    ],
-  },
-  {
-    title: 'Backend Development',
-    subtitle: 'Application logic and APIs',
-    icon: Server,
-    skills: [
-      'Node.js',
-      'Express.js',
-      'REST APIs',
-      'API Integration',
-    ],
-  },
-  {
-    title: 'Database Management',
-    subtitle: 'Data storage and management',
-    icon: Database,
-    skills: [
-      'MongoDB',
-      'MySQL',
-      'DBMS Concepts',
-    ],
-  },
-  {
-    title: 'Tools & Programming',
-    subtitle: 'Development workflow',
-    icon: Wrench,
-    skills: [
-      'Git',
-      'GitHub',
-      'VS Code',
-      'C',
-      'C++',
-      'Python Basics',
-      'Java Basics',
-      'Linux Basics',
-    ],
-  },
-];
+import Card from "../../ui/Card/Card";
+import Badge from "../../ui/Badge/Badge";
+
+import { skillGroups, programmingFoundations } from "../../../data/skills";
+
+import "./Skills.css";
+
+const skillIcons = {
+  frontend: Code2,
+  backend: Server,
+  database: Database,
+  tools: Terminal,
+};
+
+function SkillCard({ group }) {
+  const Icon = skillIcons[group.id] || Code2;
+
+  return (
+    <Card
+      as="article"
+      padding="none"
+      className="expertise-card"
+      aria-labelledby={`skill-title-${group.id}`}
+    >
+      <div className="expertise-card-top">
+        <div className="expertise-icon">
+          <Icon size={25} aria-hidden="true" />
+        </div>
+
+        <span className="expertise-number" aria-hidden="true">
+          {group.number}
+        </span>
+      </div>
+
+      <h3 id={`skill-title-${group.id}`} className="expertise-card-title">
+        {group.title}
+      </h3>
+
+      <p className="expertise-card-description">{group.description}</p>
+
+      <ul className="expertise-tags" aria-label={`${group.title} technologies`}>
+        {group.skills.map((skill) => (
+          <li key={skill}>
+            <Badge variant="default" size="md">
+              {skill}
+            </Badge>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
 
 function Skills() {
   return (
-    <section className="skills-section section-padding" id="skills">
-      <div className="container">
+    <section
+      id="skills"
+      className="skills-section layout-section"
+      aria-labelledby="skills-title"
+    >
+      <div className="layout-container">
+        {/* Section heading */}
 
-        <motion.div
-          className="section-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="section-eyebrow">MY TECH STACK</span>
+        <header className="expertise-heading">
+          <p className="expertise-eyebrow">
+            <span aria-hidden="true" />
+            02 / TECHNICAL EXPERTISE
+          </p>
 
-          <h2>
-            Technical <span className="gradient-text">Skills.</span>
+          <h2 id="skills-title" className="expertise-title">
+            My technical <span>toolkit.</span>
           </h2>
 
-          <p>
-            Technologies and tools I use to build digital products.
+          <p className="expertise-intro">
+            Technologies and tools I work with to build practical, maintainable,
+            and user-focused software.
           </p>
-        </motion.div>
+        </header>
 
-        <div className="skills-grid">
-          {skillGroups.map((group, index) => {
-            const Icon = group.icon;
+        {/* Technical expertise */}
 
-            return (
-              <motion.div
-                className="skill-card"
-                key={group.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.12 }}
-                whileHover={{ y: -7 }}
-              >
-                <div className="skill-card-top">
-                  <div className="skill-icon">
-                    <Icon size={23} />
-                  </div>
-
-                  <span className="skill-number">
-                    0{index + 1}
-                  </span>
-                </div>
-
-                <h3>{group.title}</h3>
-                <p className="skill-subtitle">{group.subtitle}</p>
-
-                <div className="skill-tags">
-                  {group.skills.map((skill) => (
-                    <span key={skill} className="skill-tag">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+        <div className="expertise-grid">
+          {skillGroups.map((group) => (
+            <SkillCard key={group.id} group={group} />
+          ))}
         </div>
 
-        <motion.div
-          className="skills-note"
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <Terminal size={19} />
-          <p>
-            Continuously learning, building and improving my
-            development skills.
-          </p>
-        </motion.div>
+        {/* Programming foundations */}
 
+        <div className="expertise-foundations">
+          <div className="expertise-foundations-main">
+            <div className="expertise-icon">
+              <BookOpen size={23} aria-hidden="true" />
+            </div>
+
+            <div>
+              <h3 className="expertise-foundations-title">
+                Programming foundations
+              </h3>
+
+              <p className="expertise-foundations-description">
+                Additional languages and concepts explored through academic
+                learning and practice.
+              </p>
+            </div>
+          </div>
+
+          <ul
+            className="expertise-foundations-tags"
+            aria-label="Programming foundations"
+          >
+            {programmingFoundations.map((skill) => (
+              <li key={skill}>
+                <Badge variant="default" size="md">
+                  {skill}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Section footer */}
+
+        <div className="expertise-footer">
+          <div className="expertise-learning">
+            <Terminal size={18} aria-hidden="true" />
+
+            <p>Continuously learning, building, and improving.</p>
+          </div>
+
+          <a href="#projects" className="expertise-project-link">
+            See these skills in action
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

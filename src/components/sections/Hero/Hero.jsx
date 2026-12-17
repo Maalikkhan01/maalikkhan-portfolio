@@ -1,164 +1,153 @@
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Code2, Sparkles } from "lucide-react";
-
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+
+import Button from "../../ui/Button/Button";
+
 import "./Hero.css";
+
+const focusAreas = [
+  "Web Applications",
+  "Business Software",
+  "Product Development",
+];
+
+const socialLinks = [
+  {
+    name: "GitHub",
+    href: "https://github.com/Maalikkhan01",
+    Icon: FaGithub,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/abdul-maalik-khan/",
+    Icon: FaLinkedin,
+  },
+];
 
 function Hero() {
   return (
-    <section className="hero container" id="home">
-      <div className="hero-content">
-        <motion.div
-          className="hero-badge"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="availability-dot" />
-          Open to Internship & Entry-Level Opportunities
-        </motion.div>
-
-        <motion.p
-          className="hero-greeting"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-        >
-          HELLO, I'M
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25 }}
-        >
-          Abdul Maalik
-          <br />
-          <span className="gradient-text">Khan.</span>
-        </motion.h1>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 }}
-        >
-          MERN Stack Developer
-        </motion.h2>
-
-        <motion.p
-          className="hero-description"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45 }}
-        >
-          I build responsive web experiences and practical applications using
-          React, Node.js and MongoDB. Passionate about turning ideas into useful
-          digital products.
-        </motion.p>
-
-        <motion.div
-          className="hero-actions"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55 }}
-        >
-          <a href="#projects" className="primary-btn">
-            Explore My Work <ArrowUpRight size={18} />
-          </a>
-
-          <a href="#contact" className="secondary-btn">
-            Let's Connect
-          </a>
-
-          <a
-            href="/resume/Abdul_Maalik_Khan.pdf"
-            download="Abdul_Maalik_Khan.pdf"
-            className="secondary-btn"
-          >
-            Download Resume <ArrowUpRight size={18} />
-          </a>
-        </motion.div>
-
-        <motion.div
-          className="hero-socials"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-        >
-          <span>FIND ME ON</span>
-
-          <a
-            href="https://github.com/Maalikkhan01"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub profile"
-          >
-            <FaGithub size={19} />
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/abdul-maalik-khan/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-          >
-            <FaLinkedin size={19} />
-          </a>
-
-          <span className="social-divider" />
-          <span className="hero-tech">
-            <Code2 size={17} /> React · Node.js · MongoDB
-          </span>
-        </motion.div>
-      </div>
-
-      <motion.div
-        className="hero-visual"
-        initial={{ opacity: 0, scale: 0.9, x: 30 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-        transition={{ duration: 0.9, delay: 0.3 }}
-      >
-        <div className="hero-glow" />
-
-        <div className="hero-image-card">
-          <div className="image-placeholder">
-            <img
-              src="/images/maalik-profile.png"
-              alt="Abdul Maalik Khan - Full Stack Web Developer"
-              className="hero-profile-image"
-            />
-          </div>
-
-          <div className="image-card-bottom">
-            <div>
-              <span>DEVELOPER</span>
-              <h3>Building Digital Ideas.</h3>
+    <section id="home" className="hero" aria-labelledby="hero-title">
+      <div className="layout-container">
+        <div className="hero-layout">
+          {/* Main content */}
+          <div className="hero-content">
+            <div className="hero-availability hero-reveal hero-reveal--1">
+              <span className="hero-status-dot" aria-hidden="true" />
+              Open to opportunities
             </div>
-            <Sparkles size={23} />
+
+            <p className="hero-intro hero-reveal hero-reveal--2">
+              Hello, I'm Abdul Maalik Khan.
+            </p>
+
+            <h1
+              id="hero-title"
+              className="hero-title hero-reveal hero-reveal--2"
+            >
+              Building software that <span>solves real problems.</span>
+            </h1>
+
+            <p className="hero-role hero-reveal hero-reveal--3">
+              Full Stack Developer
+            </p>
+
+            <p className="hero-description hero-reveal hero-reveal--3">
+              I build practical web applications, business software, and digital
+              products with a focus on clean architecture, thoughtful design,
+              and real-world usability.
+            </p>
+
+            {/* Primary actions */}
+            <div className="hero-actions hero-reveal hero-reveal--4">
+              <Button
+                href="#projects"
+                variant="primary"
+                size="lg"
+                rightIcon={<ArrowUpRight size={18} />}
+              >
+                Explore my work
+              </Button>
+
+              <Button
+                href="/resume/Abdul_Maalik_Khan.pdf"
+                download="Abdul_Maalik_Khan.pdf"
+                variant="secondary"
+                size="lg"
+                leftIcon={<Download size={18} />}
+              >
+                Download CV
+              </Button>
+            </div>
+
+            {/* Social profiles */}
+            <div className="hero-socials hero-reveal hero-reveal--4">
+              <span className="hero-social-label">Find me on</span>
+
+              <div className="hero-social-links">
+                {socialLinks.map(({ name, href, Icon }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero-social-link"
+                    aria-label={`${name} profile (opens in a new tab)`}
+                  >
+                    <Icon size={19} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Profile visual */}
+          <div className="hero-visual hero-reveal hero-reveal--3">
+            <figure className="hero-profile-card">
+              <div className="hero-profile-header">
+                <span>Developer profile</span>
+                <span>01 / 01</span>
+              </div>
+
+              <div className="hero-profile-media">
+                <img
+                  src="/images/maalik-profile.png"
+                  alt="Portrait of Abdul Maalik Khan"
+                  className="hero-profile-image"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
+
+              <figcaption className="hero-profile-caption">
+                <div>
+                  <p className="hero-profile-name">Abdul Maalik Khan</p>
+
+                  <p className="hero-profile-role">Full Stack Developer</p>
+                </div>
+
+                <span className="hero-profile-mark" aria-hidden="true">
+                  MK.
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
-        <div className="floating-card floating-code">
-          <Code2 size={20} />
-          <div>
-            <strong>Clean Code</strong>
-            <span>Built with purpose</span>
-          </div>
-        </div>
+        {/* Bottom information bar */}
+        <div className="hero-bottom hero-reveal hero-reveal--5">
+          <ul className="hero-focus-list" aria-label="Professional focus areas">
+            {focusAreas.map((area) => (
+              <li key={area}>{area}</li>
+            ))}
+          </ul>
 
-        <div className="floating-card floating-stack">
-          <span className="stack-dot" />
-          <div>
-            <strong>MERN Stack</strong>
-            <span>My tech focus</span>
-          </div>
+          <a href="#projects" className="hero-scroll-link">
+            Scroll to explore
+            <ArrowDown size={16} aria-hidden="true" />
+          </a>
         </div>
-
-        <a href="#about" className="scroll-indicator">
-          <ArrowDown size={16} />
-          SCROLL TO EXPLORE
-        </a>
-      </motion.div>
+      </div>
     </section>
   );
 }

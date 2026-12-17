@@ -1,0 +1,441 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   REUSABLE PROJECT CARD
+========================================= */
+
+.mk-project-card {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+
+  border-radius: var(--mk-radius-2xl);
+
+  transition:
+    border-color var(--mk-duration-normal),
+    box-shadow var(--mk-duration-normal);
+}
+
+.mk-project-card--featured {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 1fr);
+}
+
+@media (hover: hover) {
+  .mk-project-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--surface-shadow);
+  }
+}
+
+/* =========================================
+   PROJECT COVER
+========================================= */
+
+.mk-project-cover {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 280px;
+
+  overflow: hidden;
+
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.mk-project-card--featured .mk-project-cover {
+  min-height: 480px;
+
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+}
+
+.mk-project-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+
+  background-size: 32px 32px;
+  opacity: 0.4;
+}
+
+.mk-project-cover-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  flex: 1;
+
+  gap: var(--mk-space-8);
+  padding: var(--mk-space-6);
+}
+
+.mk-project-cover-top,
+.mk-project-cover-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: var(--mk-space-3);
+
+  color: var(--text-muted);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+
+  text-transform: uppercase;
+  letter-spacing: var(--mk-tracking-wide);
+}
+
+.mk-project-cover-bottom span:last-child {
+  color: var(--accent);
+  font-weight: var(--mk-weight-bold);
+}
+
+.mk-project-cover-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--mk-space-3);
+
+  text-align: center;
+}
+
+.mk-project-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 76px;
+  height: 76px;
+
+  margin-bottom: var(--mk-space-3);
+
+  border: 1px solid var(--accent-border);
+  border-radius: var(--mk-radius-xl);
+
+  background: var(--accent-subtle);
+  color: var(--accent);
+
+  transition: transform var(--mk-duration-normal);
+}
+
+.mk-project-card--featured .mk-project-symbol {
+  width: 96px;
+  height: 96px;
+}
+
+@media (hover: hover) {
+  .mk-project-card:hover .mk-project-symbol {
+    transform: translateY(-4px);
+  }
+}
+
+.mk-project-cover-name {
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: var(--mk-text-2xl);
+  font-weight: var(--mk-weight-bold);
+
+  line-height: var(--mk-leading-tight);
+  letter-spacing: var(--mk-tracking-tight);
+}
+
+.mk-project-card--featured .mk-project-cover-name {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+
+.mk-project-cover-tagline {
+  max-width: 30ch;
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-relaxed);
+}
+
+/* Actual project screenshots */
+
+.mk-project-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin: auto 0;
+
+  object-fit: contain;
+}
+
+/* =========================================
+   PROJECT CONTENT
+========================================= */
+
+.mk-project-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: var(--mk-space-8);
+}
+
+.mk-project-card--featured .mk-project-content {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.mk-project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap: var(--mk-space-3);
+
+  margin-bottom: var(--mk-space-6);
+}
+
+.mk-project-number {
+  color: var(--accent);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+
+  letter-spacing: var(--mk-tracking-wide);
+}
+
+.mk-project-type {
+  color: var(--text-muted);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+
+  text-transform: uppercase;
+  letter-spacing: var(--mk-tracking-wide);
+}
+
+.mk-project-title {
+  margin-top: var(--mk-space-2);
+
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: var(--mk-text-3xl);
+  font-weight: var(--mk-weight-bold);
+
+  line-height: var(--mk-leading-tight);
+  letter-spacing: var(--mk-tracking-tight);
+}
+
+.mk-project-card--featured .mk-project-title {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+}
+
+.mk-project-description {
+  margin-top: var(--mk-space-4);
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-relaxed);
+}
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.mk-project-feature-group {
+  width: 100%;
+  margin-top: var(--mk-space-6);
+}
+
+.mk-project-label {
+  margin-bottom: var(--mk-space-3);
+
+  color: var(--text-muted);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+
+  text-transform: uppercase;
+  letter-spacing: var(--mk-tracking-wide);
+}
+
+.mk-project-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: var(--mk-space-3);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.mk-project-features li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: var(--mk-space-2);
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-normal);
+}
+
+.mk-project-features svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+/* =========================================
+   TECHNOLOGY STACK
+========================================= */
+
+.mk-project-stack {
+  width: 100%;
+
+  margin-top: auto;
+  padding-top: var(--mk-space-6);
+}
+
+.mk-project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--mk-space-2);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* =========================================
+   PROJECT ACTIONS
+========================================= */
+
+.mk-project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap: var(--mk-space-3);
+
+  margin-top: var(--mk-space-6);
+  padding-top: var(--mk-space-5);
+
+  border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .mk-project-card--featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mk-project-card--featured .mk-project-cover {
+    min-height: 340px;
+
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mk-project-content {
+    padding: var(--mk-space-6);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .mk-project-cover {
+    min-height: 260px;
+  }
+
+  .mk-project-card--featured .mk-project-cover {
+    min-height: 300px;
+  }
+
+  .mk-project-cover-content {
+    padding: var(--mk-space-5);
+  }
+
+  .mk-project-content,
+  .mk-project-card--featured .mk-project-content {
+    padding: var(--mk-space-5);
+  }
+
+  .mk-project-title {
+    font-size: var(--mk-text-2xl);
+  }
+
+  .mk-project-card--featured .mk-project-title {
+    font-size: var(--mk-text-3xl);
+  }
+
+  .mk-project-meta {
+    margin-bottom: var(--mk-space-5);
+  }
+}
+
+@media (max-width: 479px) {
+  .mk-project-cover-top,
+  .mk-project-cover-bottom {
+    font-size: 0.625rem;
+  }
+
+  .mk-project-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mk-project-actions .mk-button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-project-card,
+  .mk-project-symbol {
+    transition: none;
+  }
+
+  .mk-project-card:hover .mk-project-symbol {
+    transform: none;
+  }
+}

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Award,
   ShieldCheck,
@@ -6,155 +6,185 @@ import {
   Database,
   Terminal,
   GraduationCap,
-  ExternalLink,
+  Network,
+  BookOpen,
+  ArrowUpRight,
+  FileText,
 } from "lucide-react";
+
+import { certificates } from "../../../data/certificates";
 
 import "./Certificates.css";
 
-const certificatesData = [
-  {
-    id: 1,
-    title: "Cyber Security and Privacy",
-    organization: "NPTEL – IIT Madras",
-    category: "Cyber Security",
-    year: "2025",
-    icon: ShieldCheck,
-  },
-  {
-    id: 2,
-    title: "Full Stack Web Development Internship",
-    organization: "ElevanceSkills",
-    category: "Internship",
-    year: "2026",
-    icon: Code2,
-  },
-  {
-    id: 3,
-    title: "Data Science Internship",
-    organization: "ShadowFox",
-    category: "Internship",
-    year: "2026",
-    icon: Database,
-  },
-  {
-    id: 4,
-    title: "National Student Paryavaran Competition",
-    organization: "DAVV – SCSIT",
-    category: "Silver Achievement",
-    year: "2026",
-    icon: Award,
-  },
-  {
-    id: 5,
-    title: "Viksit Bharat Young Leaders Dialogue",
-    organization: "MY Bharat",
-    category: "Participation",
-    year: "2026",
-    icon: GraduationCap,
-  },
-  {
-    id: 6,
-    title: "Linux for Absolute Beginners",
-    organization: "KodeKloud",
-    category: "Linux",
-    year: "2025",
-    icon: Terminal,
-  },
-  {
-    id: 7,
-    title: "Basics of Cisco Networking",
-    organization: "Coursera – LearnQuest",
-    category: "Networking",
-    year: "2024",
-    icon: Database,
-  },
-  {
-    id: 8,
-    title: "English Communication Skills",
-    organization: "Coursera – Georgia Institute of Technology",
-    category: "Communication",
-    year: "2023",
-    icon: GraduationCap,
-  },
-  {
-    id: 9,
-    title: "Professional ePortfolio in English",
-    organization: "Coursera – Georgia Institute of Technology",
-    category: "Professional Development",
-    year: "2023",
-    icon: GraduationCap,
-  },
-];
+const certificateIcons = {
+  shield: ShieldCheck,
+  code: Code2,
+  database: Database,
+  terminal: Terminal,
+  graduation: GraduationCap,
+  network: Network,
+  book: BookOpen,
+  award: Award,
+};
+
+const credentialTypes = {
+  certification: "Certification",
+  internship: "Internship",
+  achievement: "Achievement",
+};
+
+const featuredCertificates = certificates.filter((item) => item.featured);
+
+const additionalCertificates = certificates.filter(
+  (item) => !item.featured && item.type !== "achievement",
+);
+
+const achievements = certificates.filter((item) => item.type === "achievement");
+
+function CredentialCard({ item, index, featured = false }) {
+  const reduceMotion = useReducedMotion();
+  const Icon = certificateIcons[item.icon] || Award;
+
+  return (
+    <motion.article
+      className={`mk-credential-card ${
+        featured ? "mk-credential-card--featured" : ""
+      }`}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.45,
+        delay: reduceMotion ? 0 : (index % 3) * 0.08,
+      }}
+    >
+      <div className="mk-credential-top">
+        <div className="mk-credential-icon">
+          <Icon size={23} strokeWidth={1.7} aria-hidden="true" />
+        </div>
+
+        <span className="mk-credential-year">{item.year}</span>
+      </div>
+
+      <div className="mk-credential-content">
+        <span className="mk-credential-category">{item.category}</span>
+
+        <h4>{item.title}</h4>
+
+        <p>{item.organization}</p>
+      </div>
+
+      <div className="mk-credential-footer">
+        <span className="mk-credential-type">{credentialTypes[item.type]}</span>
+
+        {item.credentialUrl && (
+          <a
+            href={item.credentialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mk-credential-link"
+            aria-label={`View credential: ${item.title} (opens in a new tab)`}
+          >
+            View credential
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </motion.article>
+  );
+}
+
+function CredentialGroup({ title, label, items, featured = false }) {
+  return (
+    <div className="mk-credentials-group">
+      <div className="mk-credentials-group-heading">
+        <h3>{title}</h3>
+        <span>{label}</span>
+      </div>
+
+      <div
+        className={`mk-credentials-grid ${
+          featured ? "mk-credentials-grid--featured" : ""
+        }`}
+      >
+        {items.map((item, index) => (
+          <CredentialCard
+            key={item.id}
+            item={item}
+            index={index}
+            featured={featured}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Certificates() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="certificates-section section-padding" id="certificates">
-      <div className="container">
-        <motion.div
-          className="section-heading"
-          initial={{ opacity: 0, y: 25 }}
+    <section
+      id="certificates"
+      className="mk-credentials layout-section"
+      aria-labelledby="mk-credentials-title"
+    >
+      <div className="layout-container">
+        <motion.header
+          className="mk-credentials-header"
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: reduceMotion ? 0 : 0.5 }}
         >
-          <span className="section-eyebrow">ACHIEVEMENTS & LEARNING</span>
+          <span className="mk-credentials-eyebrow">
+            <span aria-hidden="true" />
+            06 / CERTIFICATIONS & ACHIEVEMENTS
+          </span>
 
-          <h2>
-            Certifications <span className="gradient-text">& Awards.</span>
+          <h2 id="mk-credentials-title">
+            Learning beyond <span>the classroom.</span>
           </h2>
 
-          <p>Certifications and achievements from my learning journey.</p>
-        </motion.div>
+          <p>
+            Professional certifications, practical learning experiences, and
+            achievements that complement my technical development.
+          </p>
+        </motion.header>
 
-        <div className="certificates-grid">
-          {certificatesData.map((item, index) => {
-            const Icon = item.icon;
+        <CredentialGroup
+          title="Featured credentials"
+          label="01 - 03"
+          items={featuredCertificates}
+          featured
+        />
 
-            return (
-              <motion.article
-                className="certificate-card"
-                key={item.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: (index % 3) * 0.1,
-                }}
-              >
-                <div className="certificate-card-top">
-                  <div className="certificate-icon">
-                    <Icon size={23} />
-                  </div>
+        <CredentialGroup
+          title="Additional certifications"
+          label="04 - 07"
+          items={additionalCertificates}
+        />
 
-                  <span className="certificate-year">{item.year}</span>
-                </div>
+        <CredentialGroup
+          title="Achievements & participation"
+          label="08 - 09"
+          items={achievements}
+        />
 
-                <span className="certificate-category">{item.category}</span>
+        <div className="mk-credentials-bottom">
+          <p>Continuous learning. Practical application.</p>
 
-                <h3>{item.title}</h3>
-
-                <p>{item.organization}</p>
-
-                {item.link ? (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="certificate-footer"
-                    aria-label={`View ${item.title} certificate`}
-                  >
-                    <span>View Certificate</span>
-                    <ExternalLink size={16} />
-                  </a>
-                ) : (
-                  <div className="certificate-footer unavailable">
-                    <span>Certificate link unavailable</span>
-                  </div>
-                )}
-              </motion.article>
-            );
-          })}
+          <a
+            href="/resume/Abdul_Maalik_Khan.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mk-credentials-resume"
+            aria-label="View my resume (opens in a new tab)"
+          >
+            <FileText size={17} aria-hidden="true" />
+            View my resume
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

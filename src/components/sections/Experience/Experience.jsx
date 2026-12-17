@@ -1,105 +1,177 @@
-import { motion } from "framer-motion";
-import { CalendarDays, MapPin, Code2, Database } from "lucide-react";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  MapPin,
+  Code2,
+  Database,
+  Check,
+} from "lucide-react";
+
+import Card from "../../ui/Card/Card";
+import Badge from "../../ui/Badge/Badge";
+
+import { experienceData } from "../../../data/experience";
 
 import "./Experience.css";
 
-const experienceData = [
-  {
-    id: 1,
-    company: "ElevanceSkills",
-    role: "Full Stack Web Development Intern",
-    duration: "Jan 2026 – Apr 2026",
-    type: "3 Months",
-    location: "Remote",
-    description:
-      "Completed a full stack web development internship, gaining practical exposure to web development and modern application technologies.",
-    icon: Code2,
-    skills: ["Web Development", "Frontend", "Backend"],
-  },
-  {
-    id: 2,
-    company: "ShadowFox",
-    role: "Data Science Intern",
-    duration: "Mar 2026",
-    type: "1 Month",
-    location: "Virtual Internship",
-    description:
-      "Completed a virtual internship in Data Science, gaining exposure to data analysis and working with data-driven projects.",
-    icon: Database,
-    skills: ["Data Science", "Data Analysis"],
-  },
-];
+const experienceIcons = {
+  elevanceskills: Code2,
+  shadowfox: Database,
+};
+
+function ExperienceCard({ experience }) {
+  const Icon = experienceIcons[experience.id] || BriefcaseBusiness;
+
+  return (
+    <li className="experience-v2-item">
+      {/* Timeline */}
+
+      <div className="experience-v2-marker" aria-hidden="true">
+        <span />
+      </div>
+
+      {/* Date and company */}
+
+      <div className="experience-v2-period">
+        <span className="experience-v2-number">
+          {experience.number} / EXPERIENCE
+        </span>
+
+        <p className="experience-v2-date">
+          {experience.startDate}
+
+          {experience.endDate && <> - {experience.endDate}</>}
+        </p>
+
+        <p className="experience-v2-period-duration">{experience.duration}</p>
+      </div>
+
+      {/* Experience details */}
+
+      <Card as="article" padding="none" className="experience-v2-card">
+        <div className="experience-v2-card-top">
+          <div className="experience-v2-icon">
+            <Icon size={24} aria-hidden="true" />
+          </div>
+
+          <span className="experience-v2-status">
+            <Check size={13} aria-hidden="true" />
+
+            {experience.status}
+          </span>
+        </div>
+
+        <p className="experience-v2-company">{experience.company}</p>
+
+        <h3 className="experience-v2-role">{experience.role}</h3>
+
+        <div className="experience-v2-meta">
+          <span>
+            <BriefcaseBusiness size={15} aria-hidden="true" />
+
+            {experience.type}
+          </span>
+
+          <span>
+            <MapPin size={15} aria-hidden="true" />
+
+            {experience.location}
+          </span>
+
+          <span>
+            <CalendarDays size={15} aria-hidden="true" />
+
+            {experience.duration}
+          </span>
+        </div>
+
+        <p className="experience-v2-description">{experience.description}</p>
+
+        {/* Learning areas */}
+
+        <div className="experience-v2-learning">
+          <p className="experience-v2-label">KEY LEARNING AREAS</p>
+
+          <ul>
+            {experience.learningAreas.map((area) => (
+              <li key={area}>
+                <Check size={16} aria-hidden="true" />
+
+                <span>{area}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Skills */}
+
+        <div className="experience-v2-skills">
+          <p className="experience-v2-label">AREAS OF EXPOSURE</p>
+
+          <ul className="experience-v2-tags" aria-label="Areas of exposure">
+            {experience.skills.map((skill) => (
+              <li key={skill}>
+                <Badge variant="default" size="md">
+                  {skill}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Card>
+    </li>
+  );
+}
 
 function Experience() {
   return (
-    <section className="experience-section section-padding" id="experience">
-      <div className="container">
-        <motion.div
-          className="section-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="section-eyebrow">PROFESSIONAL JOURNEY</span>
+    <section
+      id="experience"
+      className="experience-v2 layout-section"
+      aria-labelledby="experience-title"
+    >
+      <div className="layout-container">
+        {/* Section heading */}
 
-          <h2>
-            Internship <span className="gradient-text">Experience.</span>
+        <header className="experience-v2-heading">
+          <p className="experience-v2-eyebrow">
+            <span aria-hidden="true" />
+            04 / PROFESSIONAL EXPERIENCE
+          </p>
+
+          <h2 id="experience-title" className="experience-v2-title">
+            Learning through <span>experience.</span>
           </h2>
 
-          <p>My practical learning experiences and professional exposure.</p>
-        </motion.div>
+          <p className="experience-v2-intro">
+            Practical learning, professional exposure, and continuous
+            development through internship opportunities.
+          </p>
+        </header>
 
-        <div className="experience-grid">
-          {experienceData.map((item, index) => {
-            const Icon = item.icon;
+        {/* Professional timeline */}
 
-            return (
-              <motion.article
-                className="experience-card"
-                key={item.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.55,
-                  delay: index * 0.15,
-                }}
-              >
-                <div className="experience-card-header">
-                  <div className="experience-icon">
-                    <Icon size={23} />
-                  </div>
+        <ol className="experience-v2-timeline">
+          {experienceData.map((experience) => (
+            <ExperienceCard key={experience.id} experience={experience} />
+          ))}
+        </ol>
 
-                  <span className="experience-duration">{item.type}</span>
-                </div>
+        {/* Section footer */}
 
-                <h3>{item.role}</h3>
+        <div className="experience-v2-footer">
+          <p>Building experience through learning and practical application.</p>
 
-                <h4>{item.company}</h4>
-
-                <div className="experience-meta">
-                  <span>
-                    <CalendarDays size={14} />
-                    {item.duration}
-                  </span>
-
-                  <span>
-                    <MapPin size={14} />
-                    {item.location}
-                  </span>
-                </div>
-
-                <p className="experience-description">{item.description}</p>
-
-                <div className="experience-skills">
-                  {item.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </motion.article>
-            );
-          })}
+          <a
+            href="/resume/Abdul_Maalik_Khan.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="experience-v2-resume"
+          >
+            View my resume
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

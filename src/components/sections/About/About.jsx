@@ -1,138 +1,163 @@
-import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Code2,
   Lightbulb,
-  Rocket,
+  BookOpen,
   GraduationCap,
-} from 'lucide-react';
+} from "lucide-react";
 
-import './About.css';
+import Card from "../../ui/Card/Card";
+import Badge from "../../ui/Badge/Badge";
 
-const highlights = [
-  {
-    icon: Code2,
-    title: 'Web Development',
-    description: 'Building responsive and user-friendly web applications.',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Problem Solving',
-    description: 'Breaking down problems and finding practical solutions.',
-  },
-  {
-    icon: Rocket,
-    title: 'Continuous Learning',
-    description: 'Exploring new technologies and improving through projects.',
-  },
-];
+import { aboutProfile, aboutPrinciples } from "../../../data/about";
+
+import "./About.css";
+
+const principleIcons = {
+  engineering: Code2,
+  "problem-solving": Lightbulb,
+  learning: BookOpen,
+};
+
+function PrincipleCard({ principle }) {
+  const Icon = principleIcons[principle.id] || Code2;
+
+  return (
+    <Card as="article" padding="none" className="about-v2-principle">
+      <div className="about-v2-icon">
+        <Icon size={22} aria-hidden="true" />
+      </div>
+
+      <div className="about-v2-principle-content">
+        <h3>{principle.title}</h3>
+
+        <p>{principle.description}</p>
+      </div>
+
+      <span className="about-v2-number" aria-hidden="true">
+        {principle.number}
+      </span>
+    </Card>
+  );
+}
 
 function About() {
   return (
-    <section className="about-section section-padding" id="about">
-      <div className="container">
-        <motion.div
-          className="section-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="section-eyebrow">GET TO KNOW ME</span>
+    <section
+      id="about"
+      className="about-v2 layout-section"
+      aria-labelledby="about-title"
+    >
+      <div className="layout-container">
+        {/* Section heading */}
 
-          <h2>
-            About <span className="gradient-text">Me.</span>
+        <header className="about-v2-heading">
+          <p className="about-v2-eyebrow">
+            <span aria-hidden="true" />
+            03 / ABOUT ME
+          </p>
+
+          <h2 id="about-title" className="about-v2-title">
+            Beyond the <span>code.</span>
           </h2>
 
-          <p>A little about my journey, mindset and passion.</p>
-        </motion.div>
+          <p className="about-v2-intro">
+            A little about who I am, what I build, and how I approach software
+            development.
+          </p>
+        </header>
 
-        <div className="about-grid">
-          <motion.div
-            className="about-main-card"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="about-card-label">WHO I AM</span>
+        {/* Main content */}
 
-            <h3>
-              Turning ideas into
-              <span className="gradient-text"> digital experiences.</span>
-            </h3>
+        <div className="about-v2-grid">
+          {/* Professional introduction */}
 
-            <p>
-              I'm Abdul Maalik Khan, a Computer Applications graduate
-              currently pursuing MCA at DAVV, Indore. I'm passionate
-              about web development and building useful digital products.
-            </p>
+          <article className="about-v2-story">
+            <p className="about-v2-label">MY STORY</p>
 
-            <p>
-              My technical interests include HTML, CSS, JavaScript,
-              React, Node.js, Express.js and MongoDB. I enjoy working
-              on both frontend interfaces and backend functionality.
-            </p>
+            <h3 className="about-v2-headline">{aboutProfile.headline}</h3>
 
-            <p>
-              I believe in learning by building. Through personal
-              projects and internship experiences, I'm continuously
-              improving my development skills and understanding of
-              real-world applications.
-            </p>
+            <div className="about-v2-paragraphs">
+              {aboutProfile.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
 
-            <a href="#projects" className="about-link">
-              Explore my projects
-              <ArrowUpRight size={17} />
+            {/* Professional interests */}
+
+            <div className="about-v2-focus">
+              <p className="about-v2-label">AREAS OF INTEREST</p>
+
+              <ul className="about-v2-tags" aria-label="Areas of interest">
+                {aboutProfile.focusAreas.map((area) => (
+                  <li key={area}>
+                    <Badge variant="default" size="md">
+                      {area}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a href="#projects" className="about-v2-link">
+              Explore my work
+              <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-          </motion.div>
+          </article>
 
-          <div className="about-side">
-            <motion.div
-              className="about-education-card"
-              initial={{ opacity: 0, x: 25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="about-icon">
-                <GraduationCap size={23} />
+          {/* Education and principles */}
+
+          <div className="about-v2-sidebar">
+            <Card as="article" padding="none" className="about-v2-education">
+              <div className="about-v2-education-top">
+                <div className="about-v2-icon">
+                  <GraduationCap size={24} aria-hidden="true" />
+                </div>
+
+                <span className="about-v2-status">
+                  <span aria-hidden="true" />
+
+                  {aboutProfile.education.status}
+                </span>
               </div>
 
-              <span className="about-card-label">CURRENT EDUCATION</span>
+              <p className="about-v2-label">CURRENT EDUCATION</p>
 
-              <h3>Master of Computer Applications</h3>
+              <h3>{aboutProfile.education.degree}</h3>
 
-              <p>MCA Student · DAVV, Indore</p>
-            </motion.div>
+              <p className="about-v2-institution">
+                {aboutProfile.education.institution}
+              </p>
 
-            {highlights.map((item, index) => {
-              const Icon = item.icon;
+              <div className="about-v2-education-bottom">
+                <span>{aboutProfile.education.duration}</span>
 
-              return (
-                <motion.div
-                  className="about-highlight-card"
-                  key={item.title}
-                  initial={{ opacity: 0, x: 25 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.12,
-                  }}
-                >
-                  <div className="about-icon">
-                    <Icon size={21} />
-                  </div>
+                <a href="#education" className="about-v2-education-link">
+                  Education
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
+            </Card>
 
-                  <div>
-                    <h4>{item.title}</h4>
-                    <p>{item.description}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
+            <div className="about-v2-principles">
+              <p className="about-v2-label">HOW I APPROACH DEVELOPMENT</p>
+
+              {aboutPrinciples.map((principle) => (
+                <PrincipleCard key={principle.id} principle={principle} />
+              ))}
+            </div>
           </div>
+        </div>
+
+        {/* Section footer */}
+
+        <div className="about-v2-footer">
+          <p>Always curious. Always learning. Always building.</p>
+
+          <a href="#contact" className="about-v2-link">
+            Let's connect
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

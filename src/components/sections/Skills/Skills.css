@@ -1,137 +1,448 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   TECHNICAL EXPERTISE
+========================================= */
+
 .skills-section {
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(99, 102, 241, 0.045),
-    transparent 70%
-  );
+  position: relative;
+
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+
+  border-top: 1px solid var(--border);
 }
 
-.skills-grid {
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.expertise-heading {
+  margin-bottom: var(--mk-space-10);
+}
+
+.expertise-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: var(--mk-space-2);
+
+  margin-bottom: var(--mk-space-5);
+
+  color: var(--accent);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-xs);
+  font-weight: var(--mk-weight-medium);
+
+  letter-spacing: var(--mk-tracking-wide);
+}
+
+.expertise-eyebrow > span {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--accent);
+  border-radius: var(--mk-radius-full);
+}
+
+.expertise-title {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-weight: var(--mk-weight-bold);
+
+  line-height: var(--mk-leading-tight);
+  letter-spacing: -0.045em;
+}
+
+.expertise-title > span {
+  color: var(--accent);
+}
+
+.expertise-intro {
+  max-width: 60ch;
+
+  margin-top: var(--mk-space-5);
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-base);
+  line-height: var(--mk-leading-relaxed);
+}
+
+/* =========================================
+   EXPERTISE GRID
+========================================= */
+
+.expertise-grid {
   display: grid;
+
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+
+  align-items: stretch;
+
+  gap: var(--mk-space-6);
 }
 
-.skill-card {
+/* =========================================
+   EXPERTISE CARD
+========================================= */
+
+.expertise-card {
+  display: flex;
+  flex-direction: column;
+
   min-width: 0;
-  padding: 30px;
-  background: linear-gradient(
-    145deg,
-    rgba(28, 27, 38, 0.95),
-    rgba(16, 16, 22, 0.95)
-  );
+  height: 100%;
+
+  padding: var(--mk-space-8);
+
+  background: var(--bg-card);
+
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--mk-radius-xl);
+
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    border-color var(--mk-duration-normal),
+    box-shadow var(--mk-duration-normal),
+    transform var(--mk-duration-normal);
 }
 
-.skill-card:hover {
-  border-color: rgba(139, 92, 246, 0.45);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+@media (hover: hover) {
+  .expertise-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--surface-shadow);
+
+    transform: translateY(-3px);
+  }
 }
 
-.skill-card-top {
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.expertise-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 25px;
+
+  gap: var(--mk-space-4);
+
+  margin-bottom: var(--mk-space-6);
 }
 
-.skill-icon {
-  width: 48px;
-  height: 48px;
+.expertise-icon {
+  flex-shrink: 0;
+
   display: grid;
   place-items: center;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: 13px;
+
+  width: 52px;
+  height: 52px;
+
+  background: var(--accent-subtle);
+  color: var(--accent);
+
+  border: 1px solid var(--accent-border);
+  border-radius: var(--mk-radius-lg);
 }
 
-.skill-number {
-  color: #52525b;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 13px;
+.expertise-number {
+  color: var(--text-muted);
+
+  font-family: var(--mk-font-mono);
+  font-size: var(--mk-text-sm);
+
+  letter-spacing: var(--mk-tracking-wide);
 }
 
-.skill-card h3 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 21px;
-  letter-spacing: -0.5px;
+/* =========================================
+   CARD TYPOGRAPHY
+========================================= */
+
+.expertise-card-title {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: var(--mk-text-2xl);
+  font-weight: var(--mk-weight-semibold);
+
+  line-height: var(--mk-leading-snug);
+  letter-spacing: var(--mk-tracking-tight);
 }
 
-.skill-subtitle {
+.expertise-card-description {
+  margin-top: var(--mk-space-3);
+
   color: var(--text-secondary);
-  font-size: 14px;
-  margin-top: 8px;
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-relaxed);
 }
 
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 25px;
-}
+/* =========================================
+   TECHNOLOGY TAGS
+========================================= */
 
-.skill-tag {
-  padding: 9px 13px;
-  color: #d4d4dc;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 8px;
-  font-size: 13px;
-  transition: 0.25s ease;
-}
-
-.skill-tag:hover {
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.12);
-  border-color: rgba(139, 92, 246, 0.3);
-}
-
-.skills-note {
+.expertise-tags,
+.expertise-foundations-tags {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  flex-wrap: wrap;
+
+  gap: var(--mk-space-2);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.expertise-tags {
+  margin-top: auto;
+  padding-top: var(--mk-space-6);
+}
+
+.expertise-tags li,
+.expertise-foundations-tags li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* =========================================
+   PROGRAMMING FOUNDATIONS
+========================================= */
+
+.expertise-foundations {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--mk-space-8);
+
+  margin-top: var(--mk-space-6);
+  padding: var(--mk-space-6);
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+  border-radius: var(--mk-radius-xl);
+}
+
+.expertise-foundations-main {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: var(--mk-space-4);
+}
+
+.expertise-foundations-title {
+  color: var(--text-primary);
+
+  font-family: var(--mk-font-heading);
+  font-size: var(--mk-text-lg);
+  font-weight: var(--mk-weight-semibold);
+
+  line-height: var(--mk-leading-snug);
+}
+
+.expertise-foundations-description {
+  max-width: 48ch;
+
+  margin-top: var(--mk-space-2);
+
   color: var(--text-secondary);
-  margin-top: 38px;
-  font-size: 14px;
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-relaxed);
 }
 
-.skills-note svg {
-  color: #a78bfa;
+.expertise-foundations-tags {
+  justify-content: flex-end;
+}
+
+/* =========================================
+   SECTION FOOTER
+========================================= */
+
+.expertise-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--mk-space-4);
+
+  margin-top: var(--mk-space-10);
+  padding-top: var(--mk-space-6);
+
+  border-top: 1px solid var(--border);
+}
+
+.expertise-learning {
+  display: flex;
+  align-items: center;
+
+  gap: var(--mk-space-3);
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-sm);
+  line-height: var(--mk-leading-relaxed);
+}
+
+.expertise-learning svg {
   flex-shrink: 0;
+  color: var(--accent);
 }
 
-@media (max-width: 700px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
+.expertise-project-link {
+  display: inline-flex;
+  align-items: center;
 
-  .skill-card {
-    padding: 25px;
-  }
+  gap: var(--mk-space-2);
+
+  min-height: 44px;
+
+  color: var(--text-secondary);
+
+  font-size: var(--mk-text-sm);
+  font-weight: var(--mk-weight-medium);
+
+  transition: color var(--mk-duration-fast);
 }
 
-@media (max-width: 400px) {
-  .skill-card h3 {
-    font-size: 19px;
+.expertise-project-link:hover {
+  color: var(--accent);
+}
+
+.expertise-project-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+
+  border-radius: var(--mk-radius-sm);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .expertise-card {
+    padding: var(--mk-space-6);
   }
 
-  .skill-tags {
-    gap: 8px;
+  .expertise-card-title {
+    font-size: var(--mk-text-xl);
   }
 
-  .skill-tag {
-    font-size: 12px;
-    padding: 8px 10px;
-  }
-
-  .skills-note {
-    font-size: 13px;
+  .expertise-foundations {
+    flex-direction: column;
     align-items: flex-start;
+
+    gap: var(--mk-space-5);
+  }
+
+  .expertise-foundations-tags {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .expertise-heading {
+    margin-bottom: var(--mk-space-8);
+  }
+
+  .expertise-title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+  }
+
+  .expertise-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--mk-space-4);
+  }
+
+  .expertise-card {
+    padding: var(--mk-space-6);
+  }
+
+  .expertise-card-top {
+    margin-bottom: var(--mk-space-5);
+  }
+
+  .expertise-foundations {
+    margin-top: var(--mk-space-4);
+    padding: var(--mk-space-5);
+  }
+
+  .expertise-foundations-main {
+    align-items: flex-start;
+  }
+
+  .expertise-footer {
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-top: var(--mk-space-8);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 479px) {
+  .expertise-card {
+    padding: var(--mk-space-5);
+  }
+
+  .expertise-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .expertise-card-title {
+    font-size: var(--mk-text-xl);
+  }
+
+  .expertise-foundations-main {
+    flex-direction: column;
+  }
+
+  .expertise-learning {
+    align-items: flex-start;
+  }
+
+  .expertise-learning svg {
+    margin-top: 3px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .expertise-card,
+  .expertise-project-link {
+    transition: none;
+  }
+
+  .expertise-card:hover {
+    transform: none;
   }
 }
