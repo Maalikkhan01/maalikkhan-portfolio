@@ -1,0 +1,125 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   DESIGN SYSTEM — CORE TOKENS
+========================================= */
+
+:root {
+  /* Brand Colors */
+  --mk-color-obsidian: #0b0d10;
+  --mk-color-graphite: #15181d;
+  --mk-color-lime: #a3e635;
+  --mk-color-white: #f4f4f5;
+  --mk-color-silver: #a1a1aa;
+  --mk-color-charcoal: #272b30;
+
+  /* Extended Colors */
+  --mk-color-black: #000000;
+  --mk-color-lime-hover: #bef264;
+  --mk-color-lime-dark: #4d7c0f;
+
+  /* Status Colors */
+  --mk-color-success: #22c55e;
+  --mk-color-warning: #f59e0b;
+  --mk-color-error: #ef4444;
+  --mk-color-info: #38bdf8;
+
+  /* Typography Families */
+  --mk-font-heading: "Space Grotesk", sans-serif;
+  --mk-font-body: "DM Sans", sans-serif;
+  --mk-font-mono: "JetBrains Mono", monospace;
+
+  /* Font Sizes */
+  --mk-text-xs: 0.75rem;
+  --mk-text-sm: 0.875rem;
+  --mk-text-base: 1rem;
+  --mk-text-lg: 1.125rem;
+  --mk-text-xl: 1.25rem;
+  --mk-text-2xl: 1.5rem;
+  --mk-text-3xl: 1.875rem;
+  --mk-text-4xl: 2.25rem;
+  --mk-text-5xl: 3rem;
+  --mk-text-6xl: 3.75rem;
+  --mk-text-7xl: 4.5rem;
+  --mk-text-8xl: 6rem;
+
+  /* Font Weights */
+  --mk-weight-regular: 400;
+  --mk-weight-medium: 500;
+  --mk-weight-semibold: 600;
+  --mk-weight-bold: 700;
+
+  /* Line Heights */
+  --mk-leading-tight: 1.1;
+  --mk-leading-snug: 1.3;
+  --mk-leading-normal: 1.5;
+  --mk-leading-relaxed: 1.75;
+
+  /* Letter Spacing */
+  --mk-tracking-tight: -0.04em;
+  --mk-tracking-normal: 0;
+  --mk-tracking-wide: 0.08em;
+  --mk-tracking-wider: 0.12em;
+
+  /* Spacing Scale — 4px Base */
+  --mk-space-0: 0;
+  --mk-space-1: 0.25rem;
+  --mk-space-2: 0.5rem;
+  --mk-space-3: 0.75rem;
+  --mk-space-4: 1rem;
+  --mk-space-5: 1.25rem;
+  --mk-space-6: 1.5rem;
+  --mk-space-8: 2rem;
+  --mk-space-10: 2.5rem;
+  --mk-space-12: 3rem;
+  --mk-space-16: 4rem;
+  --mk-space-20: 5rem;
+  --mk-space-24: 6rem;
+  --mk-space-32: 8rem;
+  --mk-space-40: 10rem;
+
+  /* Border Radius */
+  --mk-radius-none: 0;
+  --mk-radius-sm: 4px;
+  --mk-radius-md: 8px;
+  --mk-radius-lg: 12px;
+  --mk-radius-xl: 16px;
+  --mk-radius-2xl: 24px;
+  --mk-radius-full: 9999px;
+
+  /* Shadows */
+  --mk-shadow-sm: 0 2px 8px rgb(0 0 0 / 0.08);
+  --mk-shadow-md: 0 8px 24px rgb(0 0 0 / 0.12);
+  --mk-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.18);
+
+  /* Layout */
+  --mk-container-sm: 640px;
+  --mk-container-md: 768px;
+  --mk-container-lg: 1024px;
+  --mk-container-xl: 1200px;
+  --mk-container-2xl: 1440px;
+
+  --mk-container-padding: clamp(1rem, 4vw, 3rem);
+  --mk-section-spacing: clamp(4rem, 8vw, 8rem);
+  --mk-navbar-height: 80px;
+
+  /* Animation Durations */
+  --mk-duration-fast: 150ms;
+  --mk-duration-normal: 250ms;
+  --mk-duration-slow: 400ms;
+  --mk-duration-reveal: 600ms;
+
+  /* Animation Easing */
+  --mk-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --mk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --mk-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index Layers */
+  --mk-z-base: 0;
+  --mk-z-raised: 10;
+  --mk-z-dropdown: 100;
+  --mk-z-sticky: 200;
+  --mk-z-navbar: 300;
+  --mk-z-overlay: 400;
+  --mk-z-modal: 500;
+  --mk-z-toast: 600;
+}

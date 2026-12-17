@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import ThemeToggle from "../../ui/ThemeToggle/ThemeToggle";
 import "./Navbar.css";
 
 const navLinks = [
@@ -20,7 +21,7 @@ function Navbar() {
 
   return (
     <header className="navbar">
-      <nav className="nav-container container">
+      <nav className="nav-container container" aria-label="Main navigation">
         <a href="#home" className="nav-logo" onClick={closeMenu}>
           MaalikKhan<span>.dev</span>
         </a>
@@ -38,24 +39,34 @@ function Navbar() {
             className="nav-resume"
             onClick={closeMenu}
           >
-            Resume <ArrowUpRight size={15} />
+            Resume
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
 
-        <a href="#contact" className="nav-cta" onClick={closeMenu}>
-          Let's Talk <ArrowUpRight size={16} />
-        </a>
+        <div className="nav-actions">
+          <ThemeToggle />
 
-        <button
-          type="button"
-          className="mobile-menu"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          aria-controls="nav-menu"
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+          <a href="#contact" className="nav-cta" onClick={closeMenu}>
+            Let's Talk
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            className="mobile-menu"
+            onClick={() => setMenuOpen((current) => !current)}
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="nav-menu"
+          >
+            {menuOpen ? (
+              <X size={22} aria-hidden="true" />
+            ) : (
+              <Menu size={22} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </nav>
     </header>
   );

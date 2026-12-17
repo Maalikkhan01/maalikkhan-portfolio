@@ -164,3 +164,29 @@
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+
+/* =========================================
+   V2 NAVIGATION ACTIONS
+========================================= */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: var(--mk-space-3);
+}
+
+.nav-actions .mk-theme-toggle {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .nav-actions {
+    gap: var(--mk-space-2);
+  }
+
+  .nav-actions .nav-cta {
+    display: none;
+  }
+}

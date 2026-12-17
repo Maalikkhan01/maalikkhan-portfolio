@@ -1,0 +1,135 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   DESIGN SYSTEM — THEMES
+========================================= */
+
+/* =========================================
+   DARK THEME — DEFAULT
+========================================= */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-primary: var(--mk-color-obsidian);
+  --bg-secondary: #101318;
+  --bg-card: var(--mk-color-graphite);
+  --bg-elevated: #1c2026;
+  --bg-hover: #20252c;
+
+  /* Text */
+  --text-primary: var(--mk-color-white);
+  --text-secondary: var(--mk-color-silver);
+  --text-muted: #92929c;
+  --text-inverse: var(--mk-color-obsidian);
+
+  /* Brand Accent */
+  --accent: var(--mk-color-lime);
+  --accent-hover: var(--mk-color-lime-hover);
+  --accent-text: var(--mk-color-obsidian);
+  --accent-subtle: rgb(163 230 53 / 0.08);
+  --accent-border: rgb(163 230 53 / 0.25);
+
+  /* Borders */
+  --border: var(--mk-color-charcoal);
+  --border-hover: #454b54;
+  --border-strong: #626872;
+
+  /* Interactive States */
+  --focus-ring: var(--mk-color-lime);
+  --selection-bg: var(--mk-color-lime);
+  --selection-text: var(--mk-color-obsidian);
+
+  /* Status Text */
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+  --status-info: #7dd3fc;
+
+  /* Status Backgrounds */
+  --success-bg: rgb(34 197 94 / 0.1);
+  --warning-bg: rgb(245 158 11 / 0.1);
+  --error-bg: rgb(239 68 68 / 0.1);
+  --info-bg: rgb(56 189 248 / 0.1);
+
+  /* Overlays */
+  --overlay: rgb(0 0 0 / 0.65);
+  --navbar-bg: rgb(11 13 16 / 0.88);
+
+  /* Shadows */
+  --surface-shadow: 0 8px 32px rgb(0 0 0 / 0.2);
+  --surface-shadow-hover: 0 16px 48px rgb(0 0 0 / 0.3);
+
+  /* Scrollbar */
+  --scrollbar-track: var(--bg-primary);
+  --scrollbar-thumb: #353b44;
+
+  /* Temporary Legacy Compatibility */
+  --accent-blue: var(--accent);
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg-primary: #fafaf9;
+  --bg-secondary: #f4f4f5;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-hover: #e4e4e7;
+
+  /* Text */
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-inverse: #ffffff;
+
+  /* Brand Accent */
+  --accent: var(--mk-color-lime-dark);
+  --accent-hover: #3f6212;
+  --accent-text: #ffffff;
+  --accent-subtle: rgb(77 124 15 / 0.08);
+  --accent-border: rgb(77 124 15 / 0.25);
+
+  /* Borders */
+  --border: #e4e4e7;
+  --border-hover: #a1a1aa;
+  --border-strong: #71717a;
+
+  /* Interactive States */
+  --focus-ring: var(--mk-color-lime-dark);
+  --selection-bg: var(--mk-color-lime-dark);
+  --selection-text: #ffffff;
+
+  /* Status Text */
+  --status-success: #166534;
+  --status-warning: #92400e;
+  --status-error: #b91c1c;
+  --status-info: #075985;
+
+  /* Status Backgrounds */
+  --success-bg: #dcfce7;
+  --warning-bg: #fef3c7;
+  --error-bg: #fee2e2;
+  --info-bg: #e0f2fe;
+
+  /* Overlays */
+  --overlay: rgb(24 24 27 / 0.4);
+  --navbar-bg: rgb(250 250 249 / 0.9);
+
+  /* Shadows */
+  --surface-shadow: 0 8px 32px rgb(0 0 0 / 0.06);
+  --surface-shadow-hover: 0 16px 48px rgb(0 0 0 / 0.1);
+
+  /* Scrollbar */
+  --scrollbar-track: var(--bg-primary);
+  --scrollbar-thumb: #a1a1aa;
+
+  /* Temporary Legacy Compatibility */
+  --accent-blue: var(--accent);
+}

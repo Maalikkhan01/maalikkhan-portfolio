@@ -1,0 +1,278 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   DESIGN SYSTEM — LAYOUT UTILITIES
+========================================= */
+
+/* =========================================
+   RESPONSIVE CONTAINERS
+========================================= */
+
+.layout-container {
+  width: 100%;
+  max-width: calc(var(--mk-container-xl) + var(--mk-container-padding) * 2);
+
+  margin-inline: auto;
+  padding-inline: var(--mk-container-padding);
+}
+
+.layout-container-narrow {
+  width: 100%;
+  max-width: calc(var(--mk-container-md) + var(--mk-container-padding) * 2);
+
+  margin-inline: auto;
+  padding-inline: var(--mk-container-padding);
+}
+
+.layout-container-wide {
+  width: 100%;
+  max-width: calc(var(--mk-container-2xl) + var(--mk-container-padding) * 2);
+
+  margin-inline: auto;
+  padding-inline: var(--mk-container-padding);
+}
+
+/* =========================================
+   SECTION SPACING
+========================================= */
+
+.layout-section {
+  padding-block: var(--mk-section-spacing);
+}
+
+.layout-section-compact {
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+
+.layout-section-border {
+  border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   RESPONSIVE GRID SYSTEM
+========================================= */
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--mk-space-6);
+}
+
+.layout-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .layout-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--mk-space-8);
+  }
+}
+
+/* =========================================
+   COMMON CONTENT GRIDS
+========================================= */
+
+.layout-grid-2,
+.layout-grid-3,
+.layout-grid-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mk-space-6);
+}
+
+@media (min-width: 640px) {
+  .layout-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .layout-grid-2,
+  .layout-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .layout-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   AUTO-FITTING GRID
+========================================= */
+
+.layout-grid-auto {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+  gap: var(--mk-space-6);
+}
+
+/* =========================================
+   FLEXBOX LAYOUTS
+========================================= */
+
+.layout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mk-space-4);
+}
+
+.layout-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mk-space-2);
+}
+
+.layout-stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mk-space-8);
+}
+
+.layout-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-space-3);
+}
+
+.layout-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mk-space-4);
+}
+
+.layout-center {
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================
+   CONTENT WIDTH
+========================================= */
+
+.layout-readable {
+  max-inline-size: 65ch;
+}
+
+.layout-content-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA
+========================================= */
+
+.media-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-contain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.media-landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.media-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.media-square {
+  aspect-ratio: 1 / 1;
+}
+
+/* =========================================
+   ACCESSIBILITY UTILITIES
+========================================= */
+
+.visually-hidden {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================
+   RESPONSIVE VISIBILITY
+========================================= */
+
+.layout-desktop-only {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .layout-desktop-only {
+    display: revert;
+  }
+
+  .layout-mobile-only {
+    display: none;
+  }
+}
+
+/* =========================================
+   TEMPORARY LEGACY COMPATIBILITY
+
+   Remove after all existing sections
+   have migrated to the V2 layout system.
+========================================= */
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 120px;
+}
+
+.gradient-text {
+  background: none;
+  color: var(--accent);
+  -webkit-text-fill-color: currentColor;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-block: 80px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+  }
+}

@@ -1,0 +1,311 @@
+/* =========================================
+   MAALIK PORTFOLIO V2.0
+   DESIGN SYSTEM — ANIMATIONS
+========================================= */
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes motion-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ENTRANCE ANIMATIONS
+========================================= */
+
+.motion-fade-in {
+  animation: motion-fade-in var(--mk-duration-reveal) var(--mk-ease-out) backwards;
+}
+
+.motion-fade-up {
+  animation: motion-fade-up var(--mk-duration-reveal) var(--mk-ease-out) backwards;
+}
+
+.motion-fade-down {
+  animation: motion-fade-down var(--mk-duration-slow) var(--mk-ease-out) backwards;
+}
+
+.motion-scale-in {
+  animation: motion-scale-in var(--mk-duration-slow) var(--mk-ease-out) backwards;
+}
+
+/* =========================================
+   STAGGER DELAYS
+========================================= */
+
+.motion-delay-1 {
+  animation-delay: 60ms;
+}
+
+.motion-delay-2 {
+  animation-delay: 120ms;
+}
+
+.motion-delay-3 {
+  animation-delay: 180ms;
+}
+
+.motion-delay-4 {
+  animation-delay: 240ms;
+}
+
+.motion-delay-5 {
+  animation-delay: 300ms;
+}
+
+/* =========================================
+   STANDARD TRANSITIONS
+========================================= */
+
+.motion-transition {
+  transition:
+    color var(--mk-duration-normal) var(--mk-ease-standard),
+    background-color var(--mk-duration-normal) var(--mk-ease-standard),
+    border-color var(--mk-duration-normal) var(--mk-ease-standard),
+    opacity var(--mk-duration-normal) var(--mk-ease-standard),
+    transform var(--mk-duration-normal) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-normal) var(--mk-ease-standard);
+}
+
+.motion-colors {
+  transition:
+    color var(--mk-duration-fast) var(--mk-ease-standard),
+    background-color var(--mk-duration-fast) var(--mk-ease-standard),
+    border-color var(--mk-duration-fast) var(--mk-ease-standard);
+}
+
+/* =========================================
+   THEME TRANSITION
+========================================= */
+
+.motion-theme {
+  transition:
+    background-color var(--mk-duration-slow) var(--mk-ease-standard),
+    color var(--mk-duration-slow) var(--mk-ease-standard),
+    border-color var(--mk-duration-slow) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-slow) var(--mk-ease-standard);
+}
+
+/* =========================================
+   BUTTON MICRO-INTERACTIONS
+========================================= */
+
+.motion-button {
+  transition:
+    transform var(--mk-duration-fast) var(--mk-ease-out),
+    background-color var(--mk-duration-fast) var(--mk-ease-standard),
+    color var(--mk-duration-fast) var(--mk-ease-standard),
+    border-color var(--mk-duration-fast) var(--mk-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-button:not(:disabled):not([aria-disabled="true"]):hover {
+    transform: translateY(-2px);
+  }
+}
+
+.motion-button:not(:disabled):not([aria-disabled="true"]):active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.motion-card {
+  transition:
+    transform var(--mk-duration-normal) var(--mk-ease-out),
+    border-color var(--mk-duration-normal) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-normal) var(--mk-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--surface-shadow-hover);
+  }
+}
+
+/* =========================================
+   IMAGE HOVER
+========================================= */
+
+.motion-image {
+  overflow: hidden;
+}
+
+.motion-image img {
+  transition: transform var(--mk-duration-slow) var(--mk-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-image:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* =========================================
+   ARROW MICRO-INTERACTION
+========================================= */
+
+.motion-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mk-space-2);
+}
+
+.motion-arrow svg {
+  transition: transform var(--mk-duration-fast) var(--mk-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-arrow:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.motion-arrow:focus-visible svg {
+  transform: translateX(3px);
+}
+
+/* =========================================
+   ANIMATED LINK UNDERLINE
+========================================= */
+
+.motion-underline {
+  position: relative;
+}
+
+.motion-underline::after {
+  content: "";
+
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+
+  height: 1px;
+
+  background-color: currentColor;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform var(--mk-duration-normal) var(--mk-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.motion-underline:focus-visible::after,
+.motion-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   LOADING INDICATOR
+========================================= */
+
+.motion-spinner {
+  display: inline-block;
+
+  width: 20px;
+  height: 20px;
+
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--mk-radius-full);
+
+  animation: motion-spin 800ms linear infinite;
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-fade-in,
+  .motion-fade-up,
+  .motion-fade-down,
+  .motion-scale-in,
+  .motion-spinner {
+    animation: none !important;
+  }
+
+  .motion-transition,
+  .motion-colors,
+  .motion-theme,
+  .motion-button,
+  .motion-card,
+  .motion-image img,
+  .motion-arrow svg,
+  .motion-underline::after {
+    transition: none !important;
+  }
+
+  .motion-button:not(:disabled):hover,
+  .motion-button:not(:disabled):active,
+  .motion-card:hover,
+  .motion-image:hover img,
+  .motion-arrow:hover svg,
+  .motion-arrow:focus-visible svg {
+    transform: none !important;
+  }
+}
