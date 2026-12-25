@@ -735,10 +735,7 @@
 
 .case-study-model-grid {
   display: grid;
-  grid-template-columns: repeat(
-    3,
-    minmax(0, 1fr)
-  );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--mk-space-4);
 }
 
@@ -787,10 +784,7 @@
 
 .case-study-workflow-grid {
   display: grid;
-  grid-template-columns: repeat(
-    3,
-    minmax(0, 1fr)
-  );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: var(--mk-space-6);
 }
@@ -864,10 +858,7 @@
 
 .case-study-gallery {
   display: grid;
-  grid-template-columns: repeat(
-    2,
-    minmax(0, 1fr)
-  );
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mk-space-6);
 }
 
@@ -898,10 +889,7 @@
 @media (max-width: 1023px) {
   .case-study-model-grid,
   .case-study-workflow-grid {
-    grid-template-columns: repeat(
-      2,
-      minmax(0, 1fr)
-    );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

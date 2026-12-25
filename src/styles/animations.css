@@ -64,19 +64,23 @@
 ========================================= */
 
 .motion-fade-in {
-  animation: motion-fade-in var(--mk-duration-reveal) var(--mk-ease-out) backwards;
+  animation: motion-fade-in var(--mk-duration-reveal) var(--mk-ease-out)
+    backwards;
 }
 
 .motion-fade-up {
-  animation: motion-fade-up var(--mk-duration-reveal) var(--mk-ease-out) backwards;
+  animation: motion-fade-up var(--mk-duration-reveal) var(--mk-ease-out)
+    backwards;
 }
 
 .motion-fade-down {
-  animation: motion-fade-down var(--mk-duration-slow) var(--mk-ease-out) backwards;
+  animation: motion-fade-down var(--mk-duration-slow) var(--mk-ease-out)
+    backwards;
 }
 
 .motion-scale-in {
-  animation: motion-scale-in var(--mk-duration-slow) var(--mk-ease-out) backwards;
+  animation: motion-scale-in var(--mk-duration-slow) var(--mk-ease-out)
+    backwards;
 }
 
 /* =========================================

@@ -1,11 +1,6 @@
+import ProjectCover from "../ProjectCover/ProjectCover";
 import { Link } from "react-router-dom";
-import {
-  ArrowUpRight,
-  Check,
-  LayoutDashboard,
-  MessageCircle,
-  Users,
-} from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 
 import { FaGithub } from "react-icons/fa";
 
@@ -14,52 +9,6 @@ import Badge from "../Badge/Badge";
 import Button from "../Button/Button";
 
 import "./ProjectCard.css";
-
-const projectIcons = {
-  ame: LayoutDashboard,
-  twiller: MessageCircle,
-  skillxchange: Users,
-};
-
-function ProjectCover({ project }) {
-  const Icon = projectIcons[project.id] || LayoutDashboard;
-
-  return (
-    <div className="mk-project-cover">
-      {project.image ? (
-        <img
-          src={project.image}
-          alt={`${project.name} application screenshot`}
-          className="mk-project-image"
-          loading="lazy"
-          decoding="async"
-        />
-      ) : (
-        <div className="mk-project-cover-content">
-          <div className="mk-project-cover-top">
-            <span>Selected work</span>
-            <span>{project.number} / 03</span>
-          </div>
-
-          <div className="mk-project-cover-center">
-            <div className="mk-project-symbol">
-              <Icon size={36} aria-hidden="true" />
-            </div>
-
-            <p className="mk-project-cover-name">{project.name}</p>
-
-            <p className="mk-project-cover-tagline">{project.tagline}</p>
-          </div>
-
-          <div className="mk-project-cover-bottom">
-            <span>{project.category}</span>
-            <span>MK.</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 function ProjectCard({ project }) {
   return (

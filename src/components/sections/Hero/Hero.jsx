@@ -1,3 +1,4 @@
+import { siteConfig } from "../../../config/site";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
@@ -14,12 +15,12 @@ const focusAreas = [
 const socialLinks = [
   {
     name: "GitHub",
-    href: "https://github.com/Maalikkhan01",
+    href: siteConfig.social.github,
     Icon: FaGithub,
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/abdul-maalik-khan/",
+    href: siteConfig.social.linkedin,
     Icon: FaLinkedin,
   },
 ];
@@ -37,7 +38,7 @@ function Hero() {
             </div>
 
             <p className="hero-intro hero-reveal hero-reveal--2">
-              Hello, I'm Abdul Maalik Khan.
+              Hello, I'm {siteConfig.name}.
             </p>
 
             <h1
@@ -48,7 +49,7 @@ function Hero() {
             </h1>
 
             <p className="hero-role hero-reveal hero-reveal--3">
-              Full Stack Developer
+              {siteConfig.title}
             </p>
 
             <p className="hero-description hero-reveal hero-reveal--3">
@@ -69,8 +70,8 @@ function Hero() {
               </Button>
 
               <Button
-                href="/resume/Abdul_Maalik_Khan.pdf"
-                download="Abdul_Maalik_Khan.pdf"
+                href={siteConfig.resume.url}
+                download={siteConfig.resume.filename}
                 variant="secondary"
                 size="lg"
                 leftIcon={<Download size={18} />}
@@ -110,8 +111,8 @@ function Hero() {
 
               <div className="hero-profile-media">
                 <img
-                  src="/images/maalik-profile.png"
-                  alt="Portrait of Abdul Maalik Khan"
+                  src={siteConfig.assets.profileImage}
+                  alt={`Portrait of ${siteConfig.name}`}
                   className="hero-profile-image"
                   loading="eager"
                   fetchPriority="high"
@@ -121,9 +122,9 @@ function Hero() {
 
               <figcaption className="hero-profile-caption">
                 <div>
-                  <p className="hero-profile-name">Abdul Maalik Khan</p>
+                  <p className="hero-profile-name">{siteConfig.name}</p>
 
-                  <p className="hero-profile-role">Full Stack Developer</p>
+                  <p className="hero-profile-role">{siteConfig.title}</p>
                 </div>
 
                 <span className="hero-profile-mark" aria-hidden="true">

@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import useRevealAnimation from "../../../hooks/useRevealAnimation";
+import { motion } from "framer-motion";
 
 import {
   GraduationCap,
@@ -14,25 +15,10 @@ import { higherEducation, schoolEducation } from "../../../data/education";
 import "./Education.css";
 
 function Education() {
-  const reduceMotion = useReducedMotion();
-
-  const reveal = {
-    initial: reduceMotion ? false : { opacity: 0, y: 20 },
-
-    whileInView: {
-      opacity: 1,
-      y: 0,
-    },
-
-    viewport: {
-      once: true,
-      amount: 0.1,
-    },
-
-    transition: {
-      duration: reduceMotion ? 0 : 0.45,
-    },
-  };
+  const reveal = useRevealAnimation({
+    duration: 0.45,
+    amount: 0.1,
+  });
 
   return (
     <section

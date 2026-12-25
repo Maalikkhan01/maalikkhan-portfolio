@@ -1,3 +1,4 @@
+import ProjectCover from "../ProjectCover/ProjectCover";
 import { Link } from "react-router-dom";
 
 import {
@@ -5,9 +6,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle,
-  LayoutDashboard,
-  MessageCircle,
-  Users,
   Layers,
   Target,
   Lightbulb,
@@ -20,15 +18,7 @@ import Badge from "../Badge/Badge";
 
 import "./CaseStudy.css";
 
-const projectIcons = {
-  ame: LayoutDashboard,
-  twiller: MessageCircle,
-  skillxchange: Users,
-};
-
 function CaseStudy({ project, nextProject }) {
-  const ProjectIcon = projectIcons[project.id] || LayoutDashboard;
-
   return (
     <article className="case-study">
       <div className="layout-container">
@@ -102,37 +92,7 @@ function CaseStudy({ project, nextProject }) {
 
         {/* Project Cover */}
 
-        <div className="case-study-cover">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={`${project.name} application screenshot`}
-              decoding="async"
-            />
-          ) : (
-            <div className="case-study-cover-inner">
-              <div className="case-study-cover-top">
-                <span>MAALIK / SELECTED WORK</span>
-                <span>{project.number}</span>
-              </div>
-
-              <div className="case-study-cover-center">
-                <div className="case-study-cover-icon">
-                  <ProjectIcon size={64} aria-hidden="true" />
-                </div>
-
-                <p>{project.name}</p>
-
-                <span>{project.tagline}</span>
-              </div>
-
-              <div className="case-study-cover-bottom">
-                <span>{project.category}</span>
-                <span>MK.</span>
-              </div>
-            </div>
-          )}
-        </div>
+        <ProjectCover project={project} variant="case-study" />
 
         {/* Project Metadata */}
 

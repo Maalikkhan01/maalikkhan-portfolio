@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "prettier --write src index.html package.json vite.config.js vercel.json",
+    "format:check": "prettier --check src index.html package.json vite.config.js vercel.json",
+    "lint:fix": "oxlint --fix",
+    "check": "npm run lint && npm run format:check && npm run build"
   },
   "dependencies": {
     "@hcaptcha/react-hcaptcha": "^2.2.0",
@@ -25,6 +29,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "1.91.0",
+    "prettier": "3.10.3",
     "vite": "^8.3.5"
   }
 }

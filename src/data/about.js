@@ -1,12 +1,13 @@
+import { siteConfig } from "../config/site";
 export const aboutProfile = {
-  name: "Abdul Maalik Khan",
+  name: siteConfig.name,
 
-  role: "Full Stack Developer",
+  role: siteConfig.title,
 
   headline: "Curiosity drives me. Building defines me.",
 
   paragraphs: [
-    "I'm Abdul Maalik Khan, a Computer Applications graduate currently pursuing a Master of Computer Applications at Devi Ahilya Vishwavidyalaya (DAVV), Indore.",
+    `I'm ${siteConfig.name}, a Computer Applications graduate currently pursuing a Master of Computer Applications at Devi Ahilya Vishwavidyalaya (DAVV), Indore.`,
 
     "My interests lie in full-stack development, business software, and digital product development. I enjoy understanding how applications work across the entire stack, from user interfaces to backend logic and databases.",
 

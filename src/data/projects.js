@@ -180,4 +180,24 @@ export const additionalProjects = projects.filter(
   (project) => !project.featured,
 );
 
+export function getProjectBySlug(slug) {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function getNextProject(slug) {
+  const index = projects.findIndex((project) => project.slug === slug);
+
+  if (index === -1 || projects.length < 2) {
+    return undefined;
+  }
+
+  return projects[(index + 1) % projects.length];
+}
+
+export function getProjectCategories() {
+  return [...new Set(projects.map((project) => project.category))];
+}
+
+export const projectCount = projects.length;
+
 export default projects;

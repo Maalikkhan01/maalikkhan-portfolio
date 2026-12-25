@@ -13,6 +13,8 @@ export default function Button({
   rightIcon,
   className = "",
   onClick,
+  target,
+  rel,
   ...props
 }) {
   const isDisabled = disabled || loading;
@@ -26,6 +28,17 @@ export default function Button({
   ]
     .filter(Boolean)
     .join(" ");
+
+  const safeRel =
+    target === "_blank"
+      ? [
+          ...new Set([
+            ...(rel || "").split(/\s+/).filter(Boolean),
+            "noopener",
+            "noreferrer",
+          ]),
+        ].join(" ")
+      : rel;
 
   const content = (
     <>
@@ -55,6 +68,8 @@ export default function Button({
         {...props}
         className={classes}
         href={isDisabled ? undefined : href}
+        target={isDisabled ? undefined : target}
+        rel={safeRel}
         role={isDisabled ? "link" : undefined}
         aria-disabled={isDisabled || undefined}
         aria-busy={loading || undefined}

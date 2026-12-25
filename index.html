@@ -1,38 +1,32 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>maalikkhan-portfolio</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>maalikkhan-portfolio</title>
+    <script>
+      (function () {
+        var theme = "dark";
 
+        try {
+          var savedTheme = localStorage.getItem("maalik-portfolio-theme");
 
-  <script>
-    (function () {
-      var theme = "dark";
-
-      try {
-        var savedTheme = localStorage.getItem(
-          "maalik-portfolio-theme"
-        );
-
-        if (savedTheme === "dark" || savedTheme === "light") {
-          theme = savedTheme;
+          if (savedTheme === "dark" || savedTheme === "light") {
+            theme = savedTheme;
+          }
+        } catch {
+          // Use default theme.
         }
-      } catch {
-        // Use default theme.
-      }
 
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
-  </script>
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
 
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

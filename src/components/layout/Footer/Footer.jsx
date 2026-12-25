@@ -1,3 +1,4 @@
+import { siteConfig, navigationLinks } from "../../../config/site";
 import { Link } from "react-router-dom";
 
 import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
@@ -8,23 +9,18 @@ import "./Footer.css";
 
 const currentYear = new Date().getFullYear();
 
-const navigation = [
-  { label: "Home", to: "/" },
-  { label: "Work", to: "/projects" },
-  { label: "About", to: "/about" },
-  { label: "Contact", to: "/#contact" },
-];
+const navigation = navigationLinks;
 
 const socialLinks = [
   {
     label: "GitHub",
-    href: "https://github.com/Maalikkhan01",
+    href: siteConfig.social.github,
     icon: Github,
     external: true,
   },
   {
     label: "Email",
-    href: "mailto:abdulmaalikkhan1010@gmail.com",
+    href: `mailto:${siteConfig.email}`,
     icon: Mail,
     external: false,
   },
@@ -107,7 +103,9 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {currentYear} Abdul Maalik Khan. All rights reserved.</p>
+          <p>
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
+          </p>
 
           <p className="footer-credit">Designed & built by Maalik.</p>
 

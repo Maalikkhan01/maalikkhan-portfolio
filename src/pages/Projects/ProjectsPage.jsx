@@ -5,14 +5,15 @@ import { ArrowLeft, ArrowUpRight, Layers } from "lucide-react";
 
 import ProjectCard from "../../components/ui/ProjectCard/ProjectCard";
 
-import { projects } from "../../data/projects";
+import {
+  projects,
+  getProjectCategories,
+  projectCount,
+} from "../../data/projects";
 
 import "./ProjectsPage.css";
 
-const categories = [
-  "All",
-  ...new Set(projects.map((project) => project.category)),
-];
+const categories = ["All", ...getProjectCategories()];
 
 function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -53,7 +54,7 @@ function ProjectsPage() {
               <Layers size={20} aria-hidden="true" />
 
               <div>
-                <strong>{String(projects.length).padStart(2, "0")}</strong>
+                <strong>{String(projectCount).padStart(2, "0")}</strong>
 
                 <span>Selected projects</span>
               </div>
@@ -102,7 +103,7 @@ function ProjectsPage() {
           </div>
 
           <p className="projects-page-count" aria-live="polite">
-            Showing {filteredProjects.length} of {projects.length} projects
+            Showing {filteredProjects.length} of {projectCount} projects
           </p>
         </div>
 

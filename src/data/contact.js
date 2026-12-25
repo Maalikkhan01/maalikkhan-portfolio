@@ -1,6 +1,8 @@
+import { siteConfig } from "../config/site";
+
 export const contactInfo = {
-  email: "abdulmaalikkhan1010@gmail.com",
-  location: "Madhya Pradesh, India",
+  email: siteConfig.email,
+  location: siteConfig.location,
   availability: "Available for opportunities",
   description:
     "Open to internships, entry-level roles, and collaborative development projects.",
@@ -10,12 +12,12 @@ export const socialLinks = [
   {
     id: "github",
     label: "GitHub",
-    url: "https://github.com/Maalikkhan01",
+    url: siteConfig.social.github,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    url: "https://www.linkedin.com/in/abdul-maalik-khan/",
+    url: siteConfig.social.linkedin,
   },
 ];
 

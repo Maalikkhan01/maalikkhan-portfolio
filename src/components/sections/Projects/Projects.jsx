@@ -1,3 +1,4 @@
+import { siteConfig } from "../../../config/site";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
@@ -35,7 +36,7 @@ function Projects() {
 
           <div className="projects-heading-action">
             <Button
-              href="https://github.com/Maalikkhan01"
+              href={siteConfig.social.github}
               target="_blank"
               rel="noopener noreferrer"
               variant="outline"
@@ -70,7 +71,7 @@ function Projects() {
           <span>Always learning. Always building.</span>
 
           <a
-            href="https://github.com/Maalikkhan01"
+            href={siteConfig.social.github}
             target="_blank"
             rel="noopener noreferrer"
             className="projects-footer-link"

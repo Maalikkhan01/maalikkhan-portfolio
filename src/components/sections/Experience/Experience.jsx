@@ -1,3 +1,4 @@
+import { siteConfig } from "../../../config/site";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -164,7 +165,7 @@ function Experience() {
           <p>Building experience through learning and practical application.</p>
 
           <a
-            href="/resume/Abdul_Maalik_Khan.pdf"
+            href={siteConfig.resume.url}
             target="_blank"
             rel="noopener noreferrer"
             className="experience-v2-resume"

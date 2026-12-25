@@ -1,6 +1,8 @@
+import { contactConfig } from "../../../config/contact";
+import useRevealAnimation from "../../../hooks/useRevealAnimation";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import useTheme from "../../../hooks/useTheme";
 
@@ -34,9 +36,9 @@ const socialIcons = {
   linkedin: FaLinkedin,
 };
 
-const HCAPTCHA_SITE_KEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+const HCAPTCHA_SITE_KEY = contactConfig.captchaSiteKey;
 
-const SUBMISSION_COOLDOWN = 30000;
+const SUBMISSION_COOLDOWN = contactConfig.submissionCooldown;
 
 const initialForm = {
   name: "",
@@ -71,8 +73,6 @@ function Contact() {
   const submittingRef = useRef(false);
   const formRef = useRef(null);
 
-  const reduceMotion = useReducedMotion();
-
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaError, setCaptchaError] = useState("");
 
@@ -81,23 +81,10 @@ function Contact() {
 
   const { theme } = useTheme();
 
-  const reveal = {
-    initial: reduceMotion ? false : { opacity: 0, y: 20 },
-
-    whileInView: {
-      opacity: 1,
-      y: 0,
-    },
-
-    viewport: {
-      once: true,
-      amount: 0.1,
-    },
-
-    transition: {
-      duration: reduceMotion ? 0 : 0.5,
-    },
-  };
+  const reveal = useRevealAnimation({
+    duration: 0.5,
+    amount: 0.1,
+  });
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -331,8 +318,8 @@ function Contact() {
                     placeholder="John Doe"
                     value={formData.name}
                     onChange={handleChange}
-                    minLength={2}
-                    maxLength={100}
+                    minLength={contactConfig.limits.name.min}
+                    maxLength={contactConfig.limits.name.max}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={
                       errors.name ? "contact-name-error" : undefined
@@ -357,7 +344,7 @@ function Contact() {
                     placeholder="john@example.com"
                     value={formData.email}
                     onChange={handleChange}
-                    maxLength={254}
+                    maxLength={contactConfig.limits.email.max}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={
                       errors.email ? "contact-email-error" : undefined
@@ -413,8 +400,8 @@ function Contact() {
                   placeholder="Tell me a little about your opportunity or project..."
                   value={formData.message}
                   onChange={handleChange}
-                  minLength={10}
-                  maxLength={1000}
+                  minLength={contactConfig.limits.message.min}
+                  maxLength={contactConfig.limits.message.max}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={
                     errors.message
@@ -429,7 +416,7 @@ function Contact() {
                   id="contact-message-count"
                   className="mk-contact-character-count"
                 >
-                  {formData.message.length} / 1000
+                  {formData.message.length} / {contactConfig.limits.message.max}
                 </p>
 
                 <FieldError name="message" errors={errors} />

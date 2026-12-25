@@ -1,22 +1,25 @@
+import { normalizeContactForm } from "./normalizeContactForm";
 import { contactSubjects } from "../data/contact";
+import { contactConfig } from "../config/contact";
+
+const { limits } = contactConfig;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateContactForm(formData) {
   const errors = {};
 
-  const name = formData.name.trim();
-  const email = formData.email.trim();
-  const subject = formData.subject.trim();
-  const message = formData.message.trim();
+  const { name, email, subject, message } = normalizeContactForm(formData);
 
   if (!name) {
     errors.name = "Please enter your name.";
-  } else if (name.length < 2 || name.length > 100) {
-    errors.name = "Name must contain 2 to 100 characters.";
+  } else if (name.length < limits.name.min || name.length > limits.name.max) {
+    errors.name = `Name must contain ${limits.name.min} to ${limits.name.max} characters.`;
   }
 
   if (!email) {
     errors.email = "Please enter your email address.";
-  } else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  } else if (email.length > limits.email.max || !EMAIL_PATTERN.test(email)) {
     errors.email = "Please enter a valid email address.";
   }
 
@@ -26,10 +29,10 @@ export function validateContactForm(formData) {
 
   if (!message) {
     errors.message = "Please enter your message.";
-  } else if (message.length < 10) {
-    errors.message = "Please enter at least 10 characters.";
-  } else if (message.length > 1000) {
-    errors.message = "Message cannot exceed 1000 characters.";
+  } else if (message.length < limits.message.min) {
+    errors.message = `Please enter at least ${limits.message.min} characters.`;
+  } else if (message.length > limits.message.max) {
+    errors.message = `Message cannot exceed ${limits.message.max} characters.`;
   }
 
   return errors;

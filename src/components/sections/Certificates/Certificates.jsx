@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
+import useRevealAnimation from "../../../hooks/useRevealAnimation";
+import { siteConfig } from "../../../config/site";
+import { motion } from "framer-motion";
 import {
   Award,
   ShieldCheck,
@@ -42,7 +44,13 @@ const additionalCertificates = certificates.filter(
 const achievements = certificates.filter((item) => item.type === "achievement");
 
 function CredentialCard({ item, index, featured = false }) {
-  const reduceMotion = useReducedMotion();
+  const reveal = useRevealAnimation({
+    distance: 18,
+    duration: 0.45,
+    amount: 0.15,
+    delay: (index % 3) * 0.08,
+  });
+
   const Icon = certificateIcons[item.icon] || Award;
 
   return (
@@ -50,13 +58,7 @@ function CredentialCard({ item, index, featured = false }) {
       className={`mk-credential-card ${
         featured ? "mk-credential-card--featured" : ""
       }`}
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.45,
-        delay: reduceMotion ? 0 : (index % 3) * 0.08,
-      }}
+      {...reveal}
     >
       <div className="mk-credential-top">
         <div className="mk-credential-icon">
@@ -123,7 +125,7 @@ function CredentialGroup({ title, label, items, featured = false }) {
 }
 
 function Certificates() {
-  const reduceMotion = useReducedMotion();
+  const reveal = useRevealAnimation();
 
   return (
     <section
@@ -132,13 +134,7 @@ function Certificates() {
       aria-labelledby="mk-credentials-title"
     >
       <div className="layout-container">
-        <motion.header
-          className="mk-credentials-header"
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: reduceMotion ? 0 : 0.5 }}
-        >
+        <motion.header className="mk-credentials-header" {...reveal}>
           <span className="mk-credentials-eyebrow">
             <span aria-hidden="true" />
             06 / CERTIFICATIONS & ACHIEVEMENTS
@@ -177,7 +173,7 @@ function Certificates() {
           <p>Continuous learning. Practical application.</p>
 
           <a
-            href="/resume/Abdul_Maalik_Khan.pdf"
+            href={siteConfig.resume.url}
             target="_blank"
             rel="noopener noreferrer"
             className="mk-credentials-resume"

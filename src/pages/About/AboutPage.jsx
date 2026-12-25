@@ -1,3 +1,4 @@
+import { siteConfig } from "../../config/site";
 import { Link } from "react-router-dom";
 
 import {
@@ -132,7 +133,7 @@ function AboutPage() {
 
             <div className="about-page-actions">
               <a
-                href="/resume/Abdul_Maalik_Khan.pdf"
+                href={siteConfig.resume.url}
                 download
                 className="about-page-button about-page-button--primary"
               >
@@ -158,7 +159,7 @@ function AboutPage() {
 
             <div className="about-page-portrait-image">
               <img
-                src="/images/maalik-profile.png"
+                src={siteConfig.assets.profileImage}
                 alt="Abdul Maalik Khan"
                 decoding="async"
               />

@@ -1,29 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { siteConfig, navigationLinks } from "../../../config/site";
+
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+
+import useMobileNavigation from "../../../hooks/useMobileNavigation";
 
 import ThemeToggle from "../../ui/ThemeToggle/ThemeToggle";
 
 import "./Navbar.css";
 
-const navLinks = [
-  { name: "Home", to: "/" },
-  { name: "Work", to: "/projects" },
-  { name: "About", to: "/about" },
-  { name: "Contact", to: "/#contact" },
-];
-
-const resumeUrl = "/resume/Abdul_Maalik_Khan.pdf";
-
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   const { pathname, hash } = useLocation();
 
-  const headerRef = useRef(null);
-  const menuButtonRef = useRef(null);
-
-  const closeMenu = () => setMenuOpen(false);
+  const { menuOpen, headerRef, menuButtonRef, closeMenu, toggleMenu } =
+    useMobileNavigation();
 
   const isLinkActive = (to) => {
     if (to === "/") {
@@ -45,46 +35,6 @@ function Navbar() {
     return false;
   };
 
-  // Mobile navigation interactions
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    };
-
-    const handleOutsideClick = (event) => {
-      if (!headerRef.current?.contains(event.target)) {
-        setMenuOpen(false);
-      }
-    };
-
-    const desktopQuery = window.matchMedia("(min-width: 1024px)");
-
-    const handleBreakpointChange = (event) => {
-      if (event.matches) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    document.addEventListener("pointerdown", handleOutsideClick);
-
-    desktopQuery.addEventListener("change", handleBreakpointChange);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-
-      document.removeEventListener("pointerdown", handleOutsideClick);
-
-      desktopQuery.removeEventListener("change", handleBreakpointChange);
-    };
-  }, [menuOpen]);
-
   return (
     <header className="navbar" ref={headerRef}>
       <nav
@@ -104,8 +54,8 @@ function Navbar() {
           <ThemeToggle />
 
           <a
-            href={resumeUrl}
-            download="Abdul_Maalik_Khan.pdf"
+            href={siteConfig.resume.url}
+            download={siteConfig.resume.filename}
             className="nav-resume nav-resume-desktop"
           >
             Resume
@@ -116,7 +66,7 @@ function Navbar() {
             ref={menuButtonRef}
             type="button"
             className="mobile-menu"
-            onClick={() => setMenuOpen((current) => !current)}
+            onClick={toggleMenu}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="nav-menu"
@@ -130,7 +80,7 @@ function Navbar() {
         </div>
 
         <ul id="nav-menu" className={`nav-links ${menuOpen ? "active" : ""}`}>
-          {navLinks.map((link) => {
+          {navigationLinks.map((link) => {
             const isActive = isLinkActive(link.to);
 
             return (
@@ -147,7 +97,7 @@ function Navbar() {
                   }
                   onClick={closeMenu}
                 >
-                  {link.name}
+                  {link.label}
                 </Link>
               </li>
             );
@@ -155,8 +105,8 @@ function Navbar() {
 
           <li className="nav-mobile-resume">
             <a
-              href={resumeUrl}
-              download="Abdul_Maalik_Khan.pdf"
+              href={siteConfig.resume.url}
+              download={siteConfig.resume.filename}
               className="nav-resume"
               onClick={closeMenu}
             >

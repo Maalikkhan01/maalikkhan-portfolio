@@ -2,23 +2,20 @@ import { useParams } from "react-router-dom";
 
 import CaseStudy from "../../components/ui/CaseStudy/CaseStudy";
 
-import { projects } from "../../data/projects";
+import { getProjectBySlug, getNextProject } from "../../data/projects";
 
 import NotFoundPage from "../NotFound/NotFoundPage";
 
 function ProjectDetailsPage() {
   const { slug } = useParams();
 
-  const projectIndex = projects.findIndex((project) => project.slug === slug);
+  const project = getProjectBySlug(slug);
 
-  if (projectIndex === -1) {
+  if (!project) {
     return <NotFoundPage />;
   }
 
-  const project = projects[projectIndex];
-
-  const nextProject =
-    projects.length > 1 ? projects[(projectIndex + 1) % projects.length] : null;
+  const nextProject = getNextProject(slug);
 
   return <CaseStudy project={project} nextProject={nextProject} />;
 }
