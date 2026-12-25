@@ -70,31 +70,34 @@ export const projects = [
     tagline: "Exploring real-time social experiences.",
 
     description:
-      "A full-stack social networking application combining content publishing, social engagement, authenticated real-time communication, multilingual interfaces, and subscription management.",
+      "A full-stack social networking application combining content publishing, social engagement, authenticated real-time messaging, user profiles, privacy controls, and multilingual interfaces.",
 
     problem:
-      "Building an interactive social networking application requires coordination between user authentication, content management, social relationships, real-time communication, and account security.",
+      "Interactive social applications require coordination between authentication, content management, social relationships, privacy, and real-time communication.",
 
     solution:
-      "A modular social networking application combining a Next.js frontend, versioned Express APIs, Firebase authentication, MongoDB data models, and Socket.IO communication.",
+      "A modular application combining Next.js, Express APIs, Firebase authentication, MongoDB, and Socket.IO, with centralized content visibility and authenticated social interactions.",
 
     features: [
       "Social feed & content publishing",
       "Likes, reposts & bookmarks",
-      "Threaded replies & polls",
-      "Real-time keyword notifications",
-      "Direct messaging architecture",
+      "Threaded replies, quotes & polls",
+      "Search, hashtags & content discovery",
+      "Follow & unfollow functionality",
+      "Real-time direct messaging",
+      "Message request management",
+      "Keyword notifications",
       "User profiles & privacy controls",
-      "Image upload integration",
-      "Multilingual configuration",
-      "Subscription payment integration",
-      "Account recovery & security checkpoints",
+      "Image & audio upload integration",
+      "Multilingual interface",
+      "Account recovery & login history",
     ],
 
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
+      "Tailwind CSS",
       "Node.js",
       "Express.js",
       "MongoDB",
@@ -103,10 +106,13 @@ export const projects = [
       "Firebase Admin",
       "Socket.IO",
       "Axios",
-      "Razorpay",
+      "Zod",
       "Multer",
       "ImgBB",
+      "Cloudinary",
       "Resend",
+      "Twilio",
+      "i18next",
     ],
 
     github: "https://github.com/Maalikkhan01/Twiller",

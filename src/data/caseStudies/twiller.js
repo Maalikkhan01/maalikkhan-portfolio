@@ -1,162 +1,117 @@
 const twillerCaseStudy = {
   overview:
-    "Twiller is a full-stack social media application inspired by Twitter, designed to explore modern social networking, content publishing, user engagement, real-time communication, and account management.",
+    "Twiller is a full-stack social networking application focused on content publishing, social engagement, real-time messaging, and account management.",
 
   objective:
-    "Build a modular social networking application that combines a TypeScript-based frontend, versioned backend APIs, cloud authentication, persistent data models, and event-driven communication.",
+    "Develop a modular social application with reliable authentication, consistent content visibility, and real-time interactions. This case study describes the locally refined version documented in the project cleanup report.",
 
-  targetUsers: [
-    "Social media users",
-    "Content creators",
-    "Online communities",
-    "Multilingual users",
-  ],
+  targetUsers: ["Social media users", "Content creators", "Multilingual users"],
 
   architecture: [
     {
       title: "Presentation Layer",
-      technologies: "Next.js · React · TypeScript",
+      technologies: "Next.js · React · TypeScript · Tailwind CSS",
       description:
-        "A component-based frontend organized around application pages, social feeds, user profiles, messaging interfaces, settings, and reusable UI components.",
+        "A component-based frontend with social feeds, profiles, messaging, search, settings, and reusable interface components.",
     },
     {
       title: "Authentication Layer",
       technologies: "Firebase Authentication · Firebase Admin",
       description:
-        "Firebase provides identity management, while backend authentication middleware verifies identity tokens and resolves application user accounts.",
+        "Firebase identity tokens are verified by the backend and associated with application-specific user accounts through their Firebase UID.",
     },
     {
       title: "API Communication",
-      technologies: "Axios · REST API · HTTP",
+      technologies: "Axios · REST API",
       description:
-        "A centralized API communication layer connects frontend interactions with backend endpoints and authenticated application workflows.",
+        "Authenticated HTTP requests connect frontend interactions with versioned backend endpoints.",
     },
     {
       title: "Application Layer",
-      technologies: "Node.js · Express",
+      technologies: "Node.js · Express.js · Zod",
       description:
-        "The backend organizes social networking functionality through modular routes, controllers, middleware, and service modules, including a versioned V2 API.",
+        "Modular routes, controllers, validation middleware, and shared services organize application functionality.",
     },
     {
       title: "Real-Time Communication",
-      technologies: "Socket.IO · WebSockets",
+      technologies: "Socket.IO · WebSocket",
       description:
-        "Authenticated socket connections and user-specific rooms support event-driven communication and targeted notification delivery.",
+        "Authenticated socket connections support live messaging, post updates, and targeted keyword notifications.",
     },
     {
       title: "Data Layer",
       technologies: "MongoDB · Mongoose",
       description:
-        "Document schemas, references, compound indexes, and optional database transactions organize interconnected social networking data.",
+        "Document models and database indexes organize users, posts, bookmarks, conversations, and notifications.",
     },
     {
       title: "External Integrations",
-      technologies: "Razorpay · ImgBB · Resend",
+      technologies: "ImgBB · Cloudinary · Resend · Twilio",
       description:
-        "External service integrations support payment order creation, webhook verification, image hosting, and subscription invoice emails.",
+        "Provider adapters support media hosting and account recovery. Live external-provider verification remains pending.",
     },
   ],
 
   engineering: [
     {
-      title: "Versioned REST API Architecture",
+      title: "Versioned REST API",
       description:
-        "The backend introduces a dedicated V2 API with separate modules for posts, engagement, users, messaging, discovery, communities, lists, spaces, and account security.",
+        "Application endpoints are organized under a modular V2 API with consistent response handling and request validation.",
     },
     {
-      title: "Firebase Authentication",
+      title: "Identity-Based Authentication",
       description:
-        "Firebase identity tokens are verified on the backend, and authenticated identities are associated with application-specific MongoDB user records.",
+        "Firebase UID-based account resolution prevents email identifiers from incorrectly resolving another application account.",
     },
     {
-      title: "Authenticated Socket Connections",
+      title: "Centralized Content Visibility",
       description:
-        "Socket.IO middleware verifies Firebase identity tokens during connection establishment and associates recognized users with dedicated communication rooms.",
+        "A shared post service applies viewer-specific visibility rules across feeds, search, bookmarks, and referenced content.",
     },
     {
-      title: "Event-Driven Notifications",
+      title: "Content Publishing",
       description:
-        "The notification workflow identifies matching post keywords, stores notification records, and emits targeted events to eligible users through Socket.IO.",
-    },
-    {
-      title: "Advanced Content Modeling",
-      description:
-        "The post schema represents text, images, audio references, GIFs, polls, hashtags, mentions, link previews, replies, quotes, and repost relationships.",
-    },
-    {
-      title: "Threaded Conversation Modeling",
-      description:
-        "Parent and root post references, combined with depth tracking, represent nested replies and threaded social conversations.",
-    },
-    {
-      title: "Poll Validation",
-      description:
-        "Poll creation validates question length, option counts, unique choices, and expiration dates before storing structured voting data.",
-    },
-    {
-      title: "Content Discovery",
-      description:
-        "Post retrieval supports search queries, hashtag and mention filtering, pagination, author filtering, and engagement-based sorting.",
+        "A unified publishing workflow supports text, media references, GIFs, polls, hashtags, mentions, replies, and quotes.",
     },
     {
       title: "Social Engagement",
       description:
-        "Conditional database updates and set-based operations help manage likes, reposts, and bookmarks while reducing duplicate interactions.",
+        "Conditional database operations support likes, reposts, bookmarks, and poll voting while reducing duplicate interactions.",
     },
     {
-      title: "Direct Messaging Architecture",
+      title: "Real-Time Messaging",
       description:
-        "Separate conversation and message models represent private and group conversations, participants, message requests, media references, and read status.",
+        "Authenticated sockets and conversation membership checks support direct messaging and recipient-controlled message requests.",
     },
     {
-      title: "Content Visibility Rules",
+      title: "Privacy Controls",
       description:
-        "Dedicated security utilities construct visibility filters from blocked and muted accounts, moderation flags, private account settings, and reply restrictions.",
+        "Private account settings, blocking, muting, and content visibility checks restrict access to relevant application data.",
     },
     {
-      title: "Database Indexing",
+      title: "Media Validation",
       description:
-        "MongoDB indexes support user discovery, post retrieval, conversation history, engagement queries, and uniqueness constraints for selected relationships.",
-    },
-    {
-      title: "Optional Database Transactions",
-      description:
-        "A transaction service groups related database operations using Mongoose sessions where supported, with a non-transactional compatibility fallback.",
-    },
-    {
-      title: "Media Upload Management",
-      description:
-        "The image upload workflow applies file-size limits, MIME-type and extension checks, temporary file storage, external image hosting, and temporary file cleanup.",
+        "Image and audio uploads apply size limits and file-content validation before accepting supported media.",
     },
     {
       title: "Password Recovery",
       description:
-        "The password recovery service generates cryptographically random reset tokens, stores SHA-256 token hashes, checks expiration, and removes tokens after password updates.",
+        "Short-lived, single-use reset tokens support password recovery through configured delivery providers.",
     },
     {
-      title: "API Rate Limiting",
+      title: "Multilingual Interface",
       description:
-        "Dedicated rate-limit configurations restrict authentication, OTP, upload, write, and payment requests according to their respective usage patterns.",
+        "Six language resources support internationalization with persisted user language preferences.",
     },
     {
-      title: "Multilingual Configuration",
+      title: "Session Management",
       description:
-        "The internationalization configuration defines six supported languages and dynamically loads corresponding translation resources.",
+        "Authentication restoration, sign-out cleanup, and refreshed socket tokens help prevent stale account state.",
     },
     {
-      title: "Subscription Payment Integration",
+      title: "Local Test Verification",
       description:
-        "The payment service integrates Razorpay order creation, HMAC-SHA256 webhook signature verification, payment records, subscription expiry calculations, and invoice email delivery.",
-    },
-    {
-      title: "Account Security Checkpoints",
-      description:
-        "Login security middleware evaluates device information and session verification requirements, including additional OTP checkpoints for selected login conditions.",
-    },
-    {
-      title: "Environment Configuration",
-      description:
-        "Backend startup validates required environment configuration, restricts configured CORS origins, and establishes the database connection before starting the HTTP server.",
+        "The cleanup report records 17 backend tests and 82 HTTP integration checks passing against isolated local services, alongside frontend build, lint, TypeScript, and browser verification.",
     },
   ],
 
@@ -164,47 +119,40 @@ const twillerCaseStudy = {
     {
       name: "User",
       description:
-        "Account information, profiles, social relationships, privacy settings, notification preferences, and subscription state.",
+        "Identity, profile information, social relationships, privacy settings, and preferences.",
     },
     {
       name: "Tweet",
       description:
-        "Published content, engagement counters, media references, polls, mentions, hashtags, and threaded post relationships.",
+        "Posts, media references, polls, engagement data, hashtags, mentions, and threaded relationships.",
+    },
+    {
+      name: "Bookmark",
+      description: "Relationships between users and their saved posts.",
     },
     {
       name: "Conversation",
       description:
-        "Private and group conversations, participants, administrators, message requests, and conversation activity.",
+        "Conversation participants, message request state, and conversation activity.",
     },
     {
       name: "Message",
       description:
-        "Conversation references, message content, sender information, media references, and read status.",
+        "Conversation references, sender information, message content, and read state.",
     },
     {
-      name: "Bookmark",
+      name: "KeywordNotification",
       description:
-        "Saved post relationships with a compound uniqueness constraint for each user and post combination.",
+        "Stored keyword-related notifications associated with eligible users.",
     },
     {
-      name: "Community",
-      description:
-        "Community ownership, moderators, membership, descriptions, hashtags, and privacy configuration.",
+      name: "LoginHistory",
+      description: "Recent account activity and device information.",
     },
     {
-      name: "List",
+      name: "PasswordResetToken",
       description:
-        "User-created collections with ownership, membership, descriptions, and privacy settings.",
-    },
-    {
-      name: "Space",
-      description:
-        "Space metadata, host information, participants, scheduling, and lifecycle status.",
-    },
-    {
-      name: "SubscriptionPayment",
-      description:
-        "Payment order identifiers, user references, subscription plans, payment status, and processing timestamps.",
+        "Hashed account recovery tokens with expiration and consumption state.",
     },
   ],
 
@@ -213,125 +161,89 @@ const twillerCaseStudy = {
       title: "Authentication Workflow",
       steps: [
         "Authenticate through Firebase",
-        "Obtain an identity token",
-        "Send an authenticated API request",
-        "Verify the identity token",
-        "Resolve the application user",
-        "Apply relevant security checks",
-        "Return the requested application data",
+        "Obtain the current identity token",
+        "Verify the token on the backend",
+        "Resolve the user by Firebase UID",
+        "Return the authenticated profile",
       ],
     },
     {
       title: "Content Publishing Workflow",
       steps: [
-        "Compose a social media post",
-        "Submit content to the backend",
-        "Validate content and references",
-        "Extract hashtags, mentions, and links",
-        "Construct the post document",
-        "Persist content and related updates",
-        "Return the populated post",
+        "Compose a post",
+        "Submit an authenticated request",
+        "Validate the content and references",
+        "Process hashtags and mentions",
+        "Persist the post",
+        "Return the updated post data",
       ],
     },
     {
-      title: "Real-Time Notification Workflow",
+      title: "Direct Messaging Workflow",
       steps: [
-        "Establish an authenticated socket connection",
-        "Associate the connection with a user room",
-        "Publish a matching keyword post",
-        "Identify eligible notification recipients",
-        "Create notification records",
-        "Emit targeted notification events",
+        "Select a conversation or another user",
+        "Create or accept a message request",
+        "Verify conversation membership",
+        "Submit the message",
+        "Persist the message",
+        "Deliver updates through Socket.IO",
       ],
     },
     {
-      title: "Media Upload Workflow",
+      title: "Account Recovery Workflow",
       steps: [
-        "Select an image",
-        "Submit an authenticated upload request",
-        "Validate file type and size",
-        "Store the file temporarily",
-        "Upload to the image hosting service",
-        "Return the hosted image URL",
-        "Remove the temporary file",
-      ],
-    },
-    {
-      title: "Password Recovery Workflow",
-      steps: [
-        "Submit an email or phone identifier",
-        "Check request rate limits",
-        "Resolve the Firebase account",
-        "Generate a random reset token",
-        "Store its hash and expiration",
-        "Deliver the password reset link",
-        "Validate the token and update the password",
-        "Remove the consumed reset token",
+        "Submit an account identifier",
+        "Validate the request and rate limit",
+        "Generate a short-lived reset token",
+        "Deliver a reset link through a configured provider",
+        "Validate and consume the token",
+        "Update the Firebase password",
       ],
     },
   ],
 
   learnings: [
-    "Developing component-based applications using Next.js and TypeScript.",
+    "Building full-stack applications with Next.js and TypeScript.",
     "Organizing backend functionality through versioned REST APIs.",
-    "Integrating cloud authentication with application-specific user records.",
-    "Managing authenticated real-time connections and targeted events.",
-    "Designing document schemas for interconnected social networking entities.",
-    "Implementing structured content validation and media upload workflows.",
-    "Understanding privacy controls and authorization requirements.",
-    "Using database indexes and transactions for related operations.",
-    "Integrating payment services and verifying webhook signatures.",
-    "Managing internationalization and dynamically loaded translation resources.",
-    "Separating controllers, middleware, services, and persistence logic.",
-    "Recognizing security and consistency challenges in complex applications.",
+    "Integrating Firebase authentication with MongoDB user records.",
+    "Managing authenticated real-time communication.",
+    "Implementing consistent authorization and privacy checks.",
+    "Validating structured content and media uploads.",
+    "Simplifying application architecture by removing unused modules.",
+    "Testing multi-account workflows using isolated local services.",
   ],
 
   improvements: [
     {
-      title: "Authorization Consistency",
+      title: "External Provider Verification",
       description:
-        "Unify privacy and authorization rules across legacy and versioned endpoints, including post visibility and referenced content access.",
+        "Verify live Firebase authentication, image hosting, hosted audio storage, and recovery delivery through configured providers.",
     },
     {
-      title: "Registration Hardening",
+      title: "Private Media Access",
       description:
-        "Restrict accepted registration fields and bind account creation to the verified authentication identity.",
+        "Improve authorization for media URLs so that content visibility rules extend to uploaded media.",
     },
     {
-      title: "Transaction Integrity",
+      title: "Private Account Workflow",
       description:
-        "Review non-transactional fallback behavior and introduce consistency guarantees for related database updates.",
+        "Extend the existing private-account behavior with an explicit follow-request approval workflow if required.",
     },
     {
-      title: "Password Recovery Security",
+      title: "Database Consistency",
       description:
-        "Strengthen password requirements and ensure reset tokens are consumed atomically to prevent concurrent reuse.",
+        "Verify transaction behavior and existing database compatibility using isolated replica-set testing.",
     },
     {
-      title: "Real-Time Scalability",
+      title: "Source Version Synchronization",
       description:
-        "Evaluate distributed event delivery, connection recovery, notification reliability, and multi-instance deployment requirements.",
-    },
-    {
-      title: "Payment Reliability",
-      description:
-        "Validate webhook processing, retry behavior, payment reconciliation, and subscription activation through sandbox integration tests.",
-    },
-    {
-      title: "Performance Optimization",
-      description:
-        "Evaluate feed pagination, query efficiency, media delivery, frontend bundle size, and large social graph behavior.",
-    },
-    {
-      title: "Automated Testing",
-      description:
-        "Introduce comprehensive unit, integration, and end-to-end tests for authentication, content publishing, messaging, privacy, and payments.",
+        "Verify that the linked GitHub repository reflects the refined local implementation before presenting it as the latest source.",
     },
   ],
 
   screenshots: [],
 
-  projectStatus: "Full-stack development project",
+  projectStatus: "Locally tested full-stack development project",
 };
 
 export default twillerCaseStudy;
